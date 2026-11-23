@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-10-05T16:24:20.296103+00:00",
+  "profile": "bounded-sequential-main-v1",
+  "event": "stopped",
+  "reason": "new_error_or_review_requires_inspection",
+  "runner_returncode": 1,
+  "state": {
+    "planned": 540,
+    "completed": 54,
+    "review": 5,
+    "running": 0,
+    "failed": 0,
+    "pending": 481,
+    "error_records": 6,
+    "requests": 121
+  }
+}

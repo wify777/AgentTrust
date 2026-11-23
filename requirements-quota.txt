@@ -1,0 +1,3 @@
+# Optional operational dependency for groq-token-guard-v2; no scientific settings change.
+tiktoken==0.14.0
+regex==2026.9.29

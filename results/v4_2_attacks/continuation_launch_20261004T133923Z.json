@@ -1,0 +1,37 @@
+{
+  "prepared_at": "2026-10-04T13:39:23.647302+00:00",
+  "client_date": "2026-10-04",
+  "quota_profile": "v2",
+  "max_batches": 8,
+  "max_jobs_per_batch": 12,
+  "campaign_request_ceiling": 1500,
+  "initial_state": {
+    "planned": 540,
+    "completed": 27,
+    "review": 2,
+    "running": 0,
+    "failed": 0,
+    "pending": 511,
+    "error_records": 3,
+    "requests": 59
+  },
+  "quota": {
+    "rolling_24h_tokens": 27794,
+    "rolling_minute_tokens": 0,
+    "daily_limit": 160000,
+    "minute_limit": 6400,
+    "unknown_history_until": null,
+    "provider_pause_until": null
+  },
+  "source_sha256": {
+    "scripts/continue_main_attacks.py": "80e8e5e37bc82ed6964fe56da4e41c582ec5c985ea44232379f47c698ade4f39",
+    "results/v4_2_attacks/verify_evidence.py": "57a534861af13819601497658ee775d244df178c5b345ca94028f70cdb63ab11",
+    "evaluation/guarded_run_v2.py": "be4b13e2656c84178190523c377ab554924213d4e7765fd99e822ebcdc23088e",
+    "evaluation/token_quota_v2.py": "80f66ecbe2dca33326f6e6615e52500fe79d664e26d3e45d966e0275c4b227ef",
+    "requirements-quota.txt": "5eab66f29b1f5a6af95dd405c0d71482f4b2450f969d8fa681d3181bb6a0db5d"
+  },
+  "reason": "Continue pending trials after successful bounded v2 validation and complete evidence audit.",
+  "log": "results/v4_2_attacks/continuation_20261004T133923Z.log",
+  "pid": 13201,
+  "idle_sleep_inhibitor_pid": 13202
+}

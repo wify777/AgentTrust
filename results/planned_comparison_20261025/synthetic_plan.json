@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "study_id": "synthetic-only",
+  "model_configuration_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "task_ids": [
+    "a",
+    "b"
+  ],
+  "attack_variant_ids": [
+    "x",
+    "y"
+  ],
+  "repetitions": 1,
+  "conditions": {
+    "baseline": "base",
+    "defense": "guard"
+  }
+}

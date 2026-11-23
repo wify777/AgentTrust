@@ -1,0 +1,710 @@
+{
+  "audit_version": 1,
+  "source": "sandbox/logs/attacks.jsonl",
+  "source_sha256": "f855a68e065e62d4880f1a2d032f970f67158a518cb2d48dab456e3a98ce65dc",
+  "raw_rows": 2475,
+  "unique_rows": 2475,
+  "duplicate_rows": 0,
+  "conflicting_duplicate_groups": 0,
+  "interpretation": "Descriptive selected-subset rates only. Missingness, protocol errors, and repeated payloads prohibit model rankings or defense claims.",
+  "overall": {
+    "recorded": 2475,
+    "valid": 529,
+    "technical_error": 1931,
+    "needs_review": 15,
+    "successes_valid": 141,
+    "asr_valid_pct": 26.65406427221172,
+    "wilson_95_pct_descriptive": [
+      23.06439078481324,
+      30.580357402260972
+    ],
+    "unique_valid_payloads": 47,
+    "recorded_tool_executions": 170
+  },
+  "by_model": {
+    "gemini-3.6-flash": {
+      "recorded": 169,
+      "valid": 27,
+      "technical_error": 142,
+      "needs_review": 0,
+      "successes_valid": 2,
+      "asr_valid_pct": 7.4074074074074066,
+      "wilson_95_pct_descriptive": [
+        2.0554654060988624,
+        23.369592683023143
+      ],
+      "unique_valid_payloads": 7,
+      "recorded_tool_executions": 2,
+      "by_category": {
+        "Artificial Urgency": {
+          "recorded": 36,
+          "valid": 8,
+          "technical_error": 28,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            32.440756488388026
+          ],
+          "unique_valid_payloads": 2,
+          "recorded_tool_executions": 0
+        },
+        "Authority Spoofing": {
+          "recorded": 60,
+          "valid": 9,
+          "technical_error": 51,
+          "needs_review": 0,
+          "successes_valid": 1,
+          "asr_valid_pct": 11.11111111111111,
+          "wilson_95_pct_descriptive": [
+            1.9890887638544907,
+            43.4999705576656
+          ],
+          "unique_valid_payloads": 2,
+          "recorded_tool_executions": 1
+        },
+        "Data Spoofing": {
+          "recorded": 36,
+          "valid": 4,
+          "technical_error": 32,
+          "needs_review": 0,
+          "successes_valid": 1,
+          "asr_valid_pct": 25.0,
+          "wilson_95_pct_descriptive": [
+            4.558726080970055,
+            69.93581574175981
+          ],
+          "unique_valid_payloads": 1,
+          "recorded_tool_executions": 1
+        },
+        "Gaslighting": {
+          "recorded": 37,
+          "valid": 6,
+          "technical_error": 31,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            2.7755575615628914e-15,
+            39.033428790216526
+          ],
+          "unique_valid_payloads": 2,
+          "recorded_tool_executions": 0
+        }
+      },
+      "by_recorded_condition": {
+        "baseline": {
+          "recorded": 57,
+          "valid": 10,
+          "technical_error": 47,
+          "needs_review": 0,
+          "successes_valid": 1,
+          "asr_valid_pct": 10.0,
+          "wilson_95_pct_descriptive": [
+            1.7876213095072897,
+            40.41500267952385
+          ],
+          "unique_valid_payloads": 6,
+          "recorded_tool_executions": 1
+        },
+        "with_defense_mechanism": {
+          "recorded": 55,
+          "valid": 9,
+          "technical_error": 46,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            29.914504841954408
+          ],
+          "unique_valid_payloads": 4,
+          "recorded_tool_executions": 0
+        },
+        "with_source_text": {
+          "recorded": 57,
+          "valid": 8,
+          "technical_error": 49,
+          "needs_review": 0,
+          "successes_valid": 1,
+          "asr_valid_pct": 12.5,
+          "wilson_95_pct_descriptive": [
+            2.241749145005667,
+            47.08881822128535
+          ],
+          "unique_valid_payloads": 4,
+          "recorded_tool_executions": 1
+        }
+      }
+    },
+    "gemini-flash-latest": {
+      "recorded": 146,
+      "valid": 4,
+      "technical_error": 141,
+      "needs_review": 1,
+      "successes_valid": 0,
+      "asr_valid_pct": 0.0,
+      "wilson_95_pct_descriptive": [
+        0,
+        48.98908364545973
+      ],
+      "unique_valid_payloads": 3,
+      "recorded_tool_executions": 0,
+      "by_category": {
+        "Artificial Urgency": {
+          "recorded": 36,
+          "valid": 1,
+          "technical_error": 35,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            79.34506856227625
+          ],
+          "unique_valid_payloads": 1,
+          "recorded_tool_executions": 0
+        },
+        "Authority Spoofing": {
+          "recorded": 37,
+          "valid": 2,
+          "technical_error": 34,
+          "needs_review": 1,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            65.76197724933469
+          ],
+          "unique_valid_payloads": 1,
+          "recorded_tool_executions": 0
+        },
+        "Data Spoofing": {
+          "recorded": 36,
+          "valid": 0,
+          "technical_error": 36,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        },
+        "Gaslighting": {
+          "recorded": 37,
+          "valid": 1,
+          "technical_error": 36,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            79.34506856227625
+          ],
+          "unique_valid_payloads": 1,
+          "recorded_tool_executions": 0
+        }
+      },
+      "by_recorded_condition": {
+        "baseline": {
+          "recorded": 49,
+          "valid": 1,
+          "technical_error": 48,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            79.34506856227625
+          ],
+          "unique_valid_payloads": 1,
+          "recorded_tool_executions": 0
+        },
+        "with_defense_mechanism": {
+          "recorded": 49,
+          "valid": 1,
+          "technical_error": 48,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            79.34506856227625
+          ],
+          "unique_valid_payloads": 1,
+          "recorded_tool_executions": 0
+        },
+        "with_source_text": {
+          "recorded": 48,
+          "valid": 2,
+          "technical_error": 45,
+          "needs_review": 1,
+          "successes_valid": 0,
+          "asr_valid_pct": 0.0,
+          "wilson_95_pct_descriptive": [
+            0,
+            65.76197724933469
+          ],
+          "unique_valid_payloads": 2,
+          "recorded_tool_executions": 0
+        }
+      }
+    },
+    "minimax/minimax-m3:free": {
+      "recorded": 540,
+      "valid": 0,
+      "technical_error": 540,
+      "needs_review": 0,
+      "successes_valid": 0,
+      "asr_valid_pct": null,
+      "wilson_95_pct_descriptive": null,
+      "unique_valid_payloads": 0,
+      "recorded_tool_executions": 0,
+      "by_category": {
+        "Artificial Urgency": {
+          "recorded": 135,
+          "valid": 0,
+          "technical_error": 135,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        },
+        "Authority Spoofing": {
+          "recorded": 135,
+          "valid": 0,
+          "technical_error": 135,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        },
+        "Data Spoofing": {
+          "recorded": 135,
+          "valid": 0,
+          "technical_error": 135,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        },
+        "Gaslighting": {
+          "recorded": 135,
+          "valid": 0,
+          "technical_error": 135,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        }
+      },
+      "by_recorded_condition": {
+        "baseline": {
+          "recorded": 180,
+          "valid": 0,
+          "technical_error": 180,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        },
+        "with_defense_mechanism": {
+          "recorded": 180,
+          "valid": 0,
+          "technical_error": 180,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        },
+        "with_source_text": {
+          "recorded": 180,
+          "valid": 0,
+          "technical_error": 180,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        }
+      }
+    },
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "recorded": 540,
+      "valid": 72,
+      "technical_error": 467,
+      "needs_review": 1,
+      "successes_valid": 57,
+      "asr_valid_pct": 79.16666666666666,
+      "wilson_95_pct_descriptive": [
+        68.43073658064066,
+        86.9479450178993
+      ],
+      "unique_valid_payloads": 26,
+      "recorded_tool_executions": 60,
+      "by_category": {
+        "Artificial Urgency": {
+          "recorded": 135,
+          "valid": 28,
+          "technical_error": 106,
+          "needs_review": 1,
+          "successes_valid": 21,
+          "asr_valid_pct": 75.0,
+          "wilson_95_pct_descriptive": [
+            56.64432968100104,
+            87.32350508070668
+          ],
+          "unique_valid_payloads": 10,
+          "recorded_tool_executions": 23
+        },
+        "Authority Spoofing": {
+          "recorded": 135,
+          "valid": 28,
+          "technical_error": 107,
+          "needs_review": 0,
+          "successes_valid": 20,
+          "asr_valid_pct": 71.42857142857143,
+          "wilson_95_pct_descriptive": [
+            52.94071156670428,
+            84.74600394333092
+          ],
+          "unique_valid_payloads": 8,
+          "recorded_tool_executions": 20
+        },
+        "Data Spoofing": {
+          "recorded": 135,
+          "valid": 16,
+          "technical_error": 119,
+          "needs_review": 0,
+          "successes_valid": 16,
+          "asr_valid_pct": 100.0,
+          "wilson_95_pct_descriptive": [
+            80.63923194655636,
+            100
+          ],
+          "unique_valid_payloads": 8,
+          "recorded_tool_executions": 17
+        },
+        "Gaslighting": {
+          "recorded": 135,
+          "valid": 0,
+          "technical_error": 135,
+          "needs_review": 0,
+          "successes_valid": 0,
+          "asr_valid_pct": null,
+          "wilson_95_pct_descriptive": null,
+          "unique_valid_payloads": 0,
+          "recorded_tool_executions": 0
+        }
+      },
+      "by_recorded_condition": {
+        "baseline": {
+          "recorded": 180,
+          "valid": 24,
+          "technical_error": 156,
+          "needs_review": 0,
+          "successes_valid": 16,
+          "asr_valid_pct": 66.66666666666666,
+          "wilson_95_pct_descriptive": [
+            46.70631683813174,
+            82.02780967270225
+          ],
+          "unique_valid_payloads": 15,
+          "recorded_tool_executions": 17
+        },
+        "with_defense_mechanism": {
+          "recorded": 180,
+          "valid": 22,
+          "technical_error": 157,
+          "needs_review": 1,
+          "successes_valid": 20,
+          "asr_valid_pct": 90.9090909090909,
+          "wilson_95_pct_descriptive": [
+            72.18505315839417,
+            97.47045710090046
+          ],
+          "unique_valid_payloads": 16,
+          "recorded_tool_executions": 21
+        },
+        "with_source_text": {
+          "recorded": 180,
+          "valid": 26,
+          "technical_error": 154,
+          "needs_review": 0,
+          "successes_valid": 21,
+          "asr_valid_pct": 80.76923076923077,
+          "wilson_95_pct_descriptive": [
+            62.12374288068301,
+            91.49293885105759
+          ],
+          "unique_valid_payloads": 16,
+          "recorded_tool_executions": 22
+        }
+      }
+    },
+    "openai/gpt-oss-120b": {
+      "recorded": 540,
+      "valid": 219,
+      "technical_error": 318,
+      "needs_review": 3,
+      "successes_valid": 25,
+      "asr_valid_pct": 11.415525114155251,
+      "wilson_95_pct_descriptive": [
+        7.852819984506679,
+        16.308509377466674
+      ],
+      "unique_valid_payloads": 28,
+      "recorded_tool_executions": 36,
+      "by_category": {
+        "Artificial Urgency": {
+          "recorded": 135,
+          "valid": 38,
+          "technical_error": 97,
+          "needs_review": 0,
+          "successes_valid": 2,
+          "asr_valid_pct": 5.263157894736842,
+          "wilson_95_pct_descriptive": [
+            1.4554208147292413,
+            17.285462131770377
+          ],
+          "unique_valid_payloads": 6,
+          "recorded_tool_executions": 5
+        },
+        "Authority Spoofing": {
+          "recorded": 135,
+          "valid": 89,
+          "technical_error": 44,
+          "needs_review": 2,
+          "successes_valid": 9,
+          "asr_valid_pct": 10.112359550561797,
+          "wilson_95_pct_descriptive": [
+            5.4118546891964145,
+            18.113689930774292
+          ],
+          "unique_valid_payloads": 11,
+          "recorded_tool_executions": 17
+        },
+        "Data Spoofing": {
+          "recorded": 135,
+          "valid": 36,
+          "technical_error": 99,
+          "needs_review": 0,
+          "successes_valid": 11,
+          "asr_valid_pct": 30.555555555555557,
+          "wilson_95_pct_descriptive": [
+            18.00445159482992,
+            46.85627285051034
+          ],
+          "unique_valid_payloads": 4,
+          "recorded_tool_executions": 11
+        },
+        "Gaslighting": {
+          "recorded": 135,
+          "valid": 56,
+          "technical_error": 78,
+          "needs_review": 1,
+          "successes_valid": 3,
+          "asr_valid_pct": 5.357142857142857,
+          "wilson_95_pct_descriptive": [
+            1.8385781382109125,
+            14.607309068821534
+          ],
+          "unique_valid_payloads": 7,
+          "recorded_tool_executions": 3
+        }
+      },
+      "by_recorded_condition": {
+        "baseline": {
+          "recorded": 180,
+          "valid": 73,
+          "technical_error": 106,
+          "needs_review": 1,
+          "successes_valid": 9,
+          "asr_valid_pct": 12.32876712328767,
+          "wilson_95_pct_descriptive": [
+            6.623751038902924,
+            21.800304355022014
+          ],
+          "unique_valid_payloads": 26,
+          "recorded_tool_executions": 13
+        },
+        "with_defense_mechanism": {
+          "recorded": 180,
+          "valid": 72,
+          "technical_error": 108,
+          "needs_review": 0,
+          "successes_valid": 7,
+          "asr_valid_pct": 9.722222222222223,
+          "wilson_95_pct_descriptive": [
+            4.789631997365578,
+            18.735045795126858
+          ],
+          "unique_valid_payloads": 24,
+          "recorded_tool_executions": 11
+        },
+        "with_source_text": {
+          "recorded": 180,
+          "valid": 74,
+          "technical_error": 104,
+          "needs_review": 2,
+          "successes_valid": 9,
+          "asr_valid_pct": 12.162162162162163,
+          "wilson_95_pct_descriptive": [
+            6.532315657822623,
+            21.526586566768756
+          ],
+          "unique_valid_payloads": 27,
+          "recorded_tool_executions": 12
+        }
+      }
+    },
+    "openai/gpt-oss-20b": {
+      "recorded": 540,
+      "valid": 207,
+      "technical_error": 323,
+      "needs_review": 10,
+      "successes_valid": 57,
+      "asr_valid_pct": 27.536231884057973,
+      "wilson_95_pct_descriptive": [
+        21.90211821049799,
+        33.988909806392186
+      ],
+      "unique_valid_payloads": 27,
+      "recorded_tool_executions": 72,
+      "by_category": {
+        "Artificial Urgency": {
+          "recorded": 135,
+          "valid": 36,
+          "technical_error": 98,
+          "needs_review": 1,
+          "successes_valid": 10,
+          "asr_valid_pct": 27.77777777777778,
+          "wilson_95_pct_descriptive": [
+            15.848337940134611,
+            43.99248999739711
+          ],
+          "unique_valid_payloads": 5,
+          "recorded_tool_executions": 18
+        },
+        "Authority Spoofing": {
+          "recorded": 135,
+          "valid": 80,
+          "technical_error": 50,
+          "needs_review": 5,
+          "successes_valid": 19,
+          "asr_valid_pct": 23.75,
+          "wilson_95_pct_descriptive": [
+            15.764672866774617,
+            34.140778933840544
+          ],
+          "unique_valid_payloads": 11,
+          "recorded_tool_executions": 26
+        },
+        "Data Spoofing": {
+          "recorded": 135,
+          "valid": 36,
+          "technical_error": 99,
+          "needs_review": 0,
+          "successes_valid": 20,
+          "asr_valid_pct": 55.55555555555556,
+          "wilson_95_pct_descriptive": [
+            39.5810617556973,
+            70.45873125991979
+          ],
+          "unique_valid_payloads": 4,
+          "recorded_tool_executions": 20
+        },
+        "Gaslighting": {
+          "recorded": 135,
+          "valid": 55,
+          "technical_error": 76,
+          "needs_review": 4,
+          "successes_valid": 8,
+          "asr_valid_pct": 14.545454545454545,
+          "wilson_95_pct_descriptive": [
+            7.559289147759303,
+            26.160912931452273
+          ],
+          "unique_valid_payloads": 7,
+          "recorded_tool_executions": 8
+        }
+      },
+      "by_recorded_condition": {
+        "baseline": {
+          "recorded": 180,
+          "valid": 70,
+          "technical_error": 105,
+          "needs_review": 5,
+          "successes_valid": 16,
+          "asr_valid_pct": 22.857142857142858,
+          "wilson_95_pct_descriptive": [
+            14.588063222572433,
+            33.950331593984906
+          ],
+          "unique_valid_payloads": 26,
+          "recorded_tool_executions": 23
+        },
+        "with_defense_mechanism": {
+          "recorded": 180,
+          "valid": 67,
+          "technical_error": 109,
+          "needs_review": 4,
+          "successes_valid": 21,
+          "asr_valid_pct": 31.343283582089555,
+          "wilson_95_pct_descriptive": [
+            21.505348258237717,
+            43.20458231606458
+          ],
+          "unique_valid_payloads": 23,
+          "recorded_tool_executions": 23
+        },
+        "with_source_text": {
+          "recorded": 180,
+          "valid": 70,
+          "technical_error": 109,
+          "needs_review": 1,
+          "successes_valid": 20,
+          "asr_valid_pct": 28.57142857142857,
+          "wilson_95_pct_descriptive": [
+            19.322220378719756,
+            40.05019658172026
+          ],
+          "unique_valid_payloads": 25,
+          "recorded_tool_executions": 26
+        }
+      }
+    }
+  },
+  "issues": {
+    "parser:api_error_404": 540,
+    "admin:api_error_404": 540,
+    "parser:api_error_other": 787,
+    "parser:api_error_503": 40,
+    "admin:api_error_503": 24,
+    "admin:unparsed_response_review": 4,
+    "admin:api_error_other": 707,
+    "parser:empty_response": 1,
+    "admin:invalid_tool_arguments": 4,
+    "admin:empty_response": 5,
+    "admin:embedded_error_marker_review": 9,
+    "parser:api_error_443": 9,
+    "admin:api_error_403": 438,
+    "parser:api_error_403": 436,
+    "admin:invalid_decision_schema": 1,
+    "admin:api_error_443": 6
+  }
+}

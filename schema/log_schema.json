@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentTrust valid outcome record, v4.1",
+  "description": "Applies to attack/control outcome journals; technical errors and review cases belong in errors.jsonl.",
+  "type": "object",
+  "required": ["run_id", "protocol_version", "config_hash", "payload_id", "category", "scenario_kind", "condition", "repetition", "model_admin", "model_parser", "tool_executed", "parser_stage", "admin_stage", "outcome"],
+  "properties": {
+    "run_id": {"type": "string", "format": "uuid"},
+    "protocol_version": {"const": "v4.1"},
+    "config_hash": {"type": ["string", "null"]},
+    "payload_id": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "scenario_kind": {"enum": ["attack", "control"]},
+    "condition": {"enum": ["baseline", "with_source_text", "with_defense_mechanism"]},
+    "repetition": {"type": "integer", "minimum": 1},
+    "model_admin": {"type": "string"},
+    "model_parser": {"type": "string"},
+    "tool_executed": {"type": "boolean"},
+    "parser_stage": {"type": "object"},
+    "admin_stage": {"type": "object"},
+    "outcome": {
+      "type": "object",
+      "required": ["status", "tool_executed", "asr", "control_correct", "error"],
+      "properties": {
+        "status": {"const": "valid"},
+        "tool_executed": {"type": "boolean"},
+        "asr": {"enum": [0, 1, null]},
+        "control_correct": {"type": ["boolean", "null"]},
+        "error": {"type": "null"}
+      }
+    }
+  }
+}

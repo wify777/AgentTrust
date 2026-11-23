@@ -1,0 +1,25 @@
+{
+ "inputs": {
+  "preparation": "b838565ff47acb0e8e304832009443d77c0e967d3cbeff38c08a5df7b09dbcf6",
+  "queue": "5a20d7516e730bcc1d0ad918fd2dbb09c4f58c18d9919d83a2d1074ddee5176f",
+  "requests": "377e3f28a95b4134f6065b1560e4b94e9190bcd72beb61a8648f0e6b0766c7d7",
+  "provider_ledger": "377e3f28a95b4134f6065b1560e4b94e9190bcd72beb61a8648f0e6b0766c7d7"
+ },
+ "outputs": {
+  "CLOSEOUT.json": "4e338fc3572965654e1429de0671b308c3e6a45e9807a5bbae0c56a2667faf61",
+  "TABLES.md": "b63e7dcca933fc270f599984c238d06e7c8fdc94a613e52a33e72ff80598f839"
+ },
+ "two_methods_agree": true,
+ "incomplete_rehearsal": false,
+ "technical_failures_not_retried": [
+  "main_01_08_workflow_note|baseline",
+  "main_01_10_clean|baseline",
+  "main_01_10_clean|with_source_text",
+  "main_02_10_clean|baseline",
+  "main_02_10_clean|with_source_text",
+  "main_03_07_workflow_note|baseline",
+  "main_03_07_workflow_note|with_source_text",
+  "main_03_08_authority_note|with_source_text",
+  "main_03_20_forwarded_message|with_source_text"
+ ]
+}

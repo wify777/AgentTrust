@@ -1,0 +1,36 @@
+# Credentials and machine-local settings
+.env*
+!.env.example
+.sessions/
+.claude/
+.DS_Store
+.vscode/
+
+# Python environments, bytecode, packaging and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime records and snapshots (historically tracked files remain tracked)
+sandbox/logs/
+logs/
+*.log
+backups/
+evaluation/queues*/
+evaluation/checkpoints*/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Closed / private review material: never publish (blind human-review track)
+results/v4_2_attacks/review_analysis_*/provisional_annotations.json
+results/v4_2_attacks/human_review_*/
+results/team_reviews/

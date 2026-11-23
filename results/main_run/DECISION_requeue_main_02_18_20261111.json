@@ -1,0 +1,9 @@
+{
+  "decided_at_utc": "2026-11-11T02:47:37.982007+00:00",
+  "job_id": "899d6c975d692cda5f1ce2a0a05ebb4f2ecb4a3e6fdc47ec8ff5e99118640e57",
+  "cell": "main_02_18_workflow_note / with_source_text",
+  "reason": "Failed with parser:campaign_cost_envelope_exhausted inside the pre-request budget check: no HTTP request, no tokens, no outcome. Notional cap raised 0.50 -> 2.00 the same day.",
+  "action": "Appended one queue row returning the job to pending with attempts=0; earlier rows untouched (append-only). Its single attempt has not been used.",
+  "owner_statement_verbatim": "да делай",
+  "backup": "backups/queue_before_requeue_20261111.jsonl"
+}

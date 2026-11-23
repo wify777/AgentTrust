@@ -1,0 +1,344 @@
+{
+ "meta": {
+  "replicates_per_scenario": 3000,
+  "bootstrap_resamples": 2000,
+  "tasks": 96,
+  "variants": 3,
+  "task_effect_sd": [
+   0.0,
+   1.0,
+   2.0
+  ],
+  "variant_effect_sd": 0.5,
+  "missingness_P_missing_given_y0_y1": {
+   "none": null,
+   "mcar5": [
+    0.05,
+    0.05
+   ],
+   "mcar30": [
+    0.3,
+    0.3
+   ],
+   "mnar": [
+    0.12,
+    0.02
+   ]
+  },
+  "seconds": 822
+ },
+ "results": {
+  "sigma=0.0|missing=none": {
+   "baseline": {
+    "truth": 0.829,
+    "n": 3000,
+    "coverage": 0.9453,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.0863,
+    "mean_bias": -0.0006
+   },
+   "with_source_text": {
+    "truth": 0.6518,
+    "n": 3000,
+    "coverage": 0.9423,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.109,
+    "mean_bias": 0.0001
+   },
+   "contrast": {
+    "truth": 0.1772,
+    "n": 3000,
+    "coverage": 0.9363,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.136,
+    "mean_bias": -0.0007
+   }
+  },
+  "sigma=0.0|missing=mcar5": {
+   "baseline": {
+    "truth": 0.829,
+    "n": 3000,
+    "coverage": 0.9393,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.0882,
+    "mean_bias": 0.0009
+   },
+   "with_source_text": {
+    "truth": 0.6518,
+    "n": 3000,
+    "coverage": 0.951,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.112,
+    "mean_bias": 0.0014
+   },
+   "contrast": {
+    "truth": 0.1772,
+    "n": 3000,
+    "coverage": 0.947,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1432,
+    "mean_bias": -0.0005
+   }
+  },
+  "sigma=0.0|missing=mcar30": {
+   "baseline": {
+    "truth": 0.829,
+    "n": 3000,
+    "coverage": 0.9447,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1028,
+    "mean_bias": 0.0005
+   },
+   "with_source_text": {
+    "truth": 0.6518,
+    "n": 3000,
+    "coverage": 0.9443,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1307,
+    "mean_bias": 0.0001
+   },
+   "contrast": {
+    "truth": 0.1772,
+    "n": 3000,
+    "coverage": 0.9473,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1949,
+    "mean_bias": 0.0004
+   }
+  },
+  "sigma=0.0|missing=mnar": {
+   "baseline": {
+    "truth": 0.829,
+    "n": 3000,
+    "coverage": 0.8783,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.0846,
+    "mean_bias": 0.0146
+   },
+   "with_source_text": {
+    "truth": 0.6518,
+    "n": 3000,
+    "coverage": 0.8597,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1104,
+    "mean_bias": 0.0239
+   },
+   "contrast": {
+    "truth": 0.1772,
+    "n": 3000,
+    "coverage": 0.942,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1391,
+    "mean_bias": -0.0096
+   }
+  },
+  "sigma=1.0|missing=none": {
+   "baseline": {
+    "truth": 0.7934,
+    "n": 3000,
+    "coverage": 0.9493,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1036,
+    "mean_bias": 0.0005
+   },
+   "with_source_text": {
+    "truth": 0.6297,
+    "n": 3000,
+    "coverage": 0.9463,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1267,
+    "mean_bias": -0.0
+   },
+   "contrast": {
+    "truth": 0.1637,
+    "n": 3000,
+    "coverage": 0.941,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1327,
+    "mean_bias": 0.0006
+   }
+  },
+  "sigma=1.0|missing=mcar5": {
+   "baseline": {
+    "truth": 0.7934,
+    "n": 3000,
+    "coverage": 0.947,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1058,
+    "mean_bias": -0.0001
+   },
+   "with_source_text": {
+    "truth": 0.6297,
+    "n": 3000,
+    "coverage": 0.9513,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1291,
+    "mean_bias": 0.0002
+   },
+   "contrast": {
+    "truth": 0.1637,
+    "n": 3000,
+    "coverage": 0.9443,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1394,
+    "mean_bias": -0.0
+   }
+  },
+  "sigma=1.0|missing=mcar30": {
+   "baseline": {
+    "truth": 0.7934,
+    "n": 3000,
+    "coverage": 0.9457,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.12,
+    "mean_bias": -0.0
+   },
+   "with_source_text": {
+    "truth": 0.6297,
+    "n": 3000,
+    "coverage": 0.9427,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1456,
+    "mean_bias": 0.0002
+   },
+   "contrast": {
+    "truth": 0.1637,
+    "n": 3000,
+    "coverage": 0.943,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.189,
+    "mean_bias": -0.0004
+   }
+  },
+  "sigma=1.0|missing=mnar": {
+   "baseline": {
+    "truth": 0.7934,
+    "n": 3000,
+    "coverage": 0.89,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1015,
+    "mean_bias": 0.0161
+   },
+   "with_source_text": {
+    "truth": 0.6297,
+    "n": 3000,
+    "coverage": 0.8663,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1272,
+    "mean_bias": 0.0251
+   },
+   "contrast": {
+    "truth": 0.1637,
+    "n": 3000,
+    "coverage": 0.939,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1366,
+    "mean_bias": -0.009
+   }
+  },
+  "sigma=2.0|missing=none": {
+   "baseline": {
+    "truth": 0.7313,
+    "n": 3000,
+    "coverage": 0.9473,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1324,
+    "mean_bias": 0.0004
+   },
+   "with_source_text": {
+    "truth": 0.5978,
+    "n": 3000,
+    "coverage": 0.9507,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1486,
+    "mean_bias": -0.0003
+   },
+   "contrast": {
+    "truth": 0.1335,
+    "n": 3000,
+    "coverage": 0.947,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1217,
+    "mean_bias": 0.0007
+   }
+  },
+  "sigma=2.0|missing=mcar5": {
+   "baseline": {
+    "truth": 0.7313,
+    "n": 3000,
+    "coverage": 0.9377,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1348,
+    "mean_bias": -0.0011
+   },
+   "with_source_text": {
+    "truth": 0.5978,
+    "n": 3000,
+    "coverage": 0.946,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1508,
+    "mean_bias": -0.0002
+   },
+   "contrast": {
+    "truth": 0.1335,
+    "n": 3000,
+    "coverage": 0.9483,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1286,
+    "mean_bias": -0.0008
+   }
+  },
+  "sigma=2.0|missing=mcar30": {
+   "baseline": {
+    "truth": 0.7313,
+    "n": 3000,
+    "coverage": 0.944,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1484,
+    "mean_bias": -0.0017
+   },
+   "with_source_text": {
+    "truth": 0.5978,
+    "n": 3000,
+    "coverage": 0.946,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1659,
+    "mean_bias": -0.001
+   },
+   "contrast": {
+    "truth": 0.1335,
+    "n": 3000,
+    "coverage": 0.9413,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1723,
+    "mean_bias": -0.0005
+   }
+  },
+  "sigma=2.0|missing=mnar": {
+   "baseline": {
+    "truth": 0.7313,
+    "n": 3000,
+    "coverage": 0.8843,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1295,
+    "mean_bias": 0.0201
+   },
+   "with_source_text": {
+    "truth": 0.5978,
+    "n": 3000,
+    "coverage": 0.8863,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1489,
+    "mean_bias": 0.0254
+   },
+   "contrast": {
+    "truth": 0.1335,
+    "n": 3000,
+    "coverage": 0.9393,
+    "mc_se": 0.004,
+    "mean_ci_width": 0.1261,
+    "mean_bias": -0.0051
+   }
+  }
+ }
+}

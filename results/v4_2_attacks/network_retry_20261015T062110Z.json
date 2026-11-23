@@ -1,0 +1,41 @@
+{
+  "prepared_at": "2026-10-15T06:21:10.510510+00:00",
+  "job_id": "80b8e5307d733fbd3890988eb177f239b7ff567ddcb791d67d2ec7ebb54ef801",
+  "failed_run_id": "e9e50c8f-b90f-467b-97b4-621b9870a97a",
+  "initial_state": {
+    "planned": 540,
+    "completed": 354,
+    "review": 40,
+    "running": 0,
+    "failed": 1,
+    "pending": 145,
+    "error_records": 44,
+    "requests": 813
+  },
+  "max_requests": 822,
+  "source_sha256": {
+    "scripts/supervise_main_attacks.py": "1d9b2f250907b6e6b7574d695ef519159623fb9f2e12245fe8ea0fa296dbdfbb",
+    "docs/AUTOMATIC_CONTINUATION.md": "cc71dd2c03fe35684870dc5a6f86ff28aba4e46f0d1a48a242bbbb21f8dacdd5",
+    "scripts/continue_main_attacks.py": "80e8e5e37bc82ed6964fe56da4e41c582ec5c985ea44232379f47c698ade4f39",
+    "results/v4_2_attacks/verify_evidence.py": "57a534861af13819601497658ee775d244df178c5b345ca94028f70cdb63ab11",
+    "evaluation/guarded_run_v2.py": "be4b13e2656c84178190523c377ab554924213d4e7765fd99e822ebcdc23088e",
+    "evaluation/token_quota_v2.py": "80f66ecbe2dca33326f6e6615e52500fe79d664e26d3e45d966e0275c4b227ef",
+    "requirements-quota.txt": "5eab66f29b1f5a6af95dd405c0d71482f4b2450f969d8fa681d3181bb6a0db5d",
+    "scripts/supervise_main_attacks_v3.py": "afac53ad60c424ee51cb63936b03613a8baa756a5b69b29976dda03540c32e9e",
+    "docs/AUTOMATIC_CONTINUATION_V3.md": "759f1a8963de9798f68d753fb00863a93ca54ba306401dfa515a6fbe9977439b"
+  },
+  "backup": "backups/network_retry_20261015T062110Z",
+  "reason": "Inspected Parser network failure, no HTTP response on three attempts, no Admin or tool action. One original-queue technical retry; preserve all evidence and quota.",
+  "returncode": 1,
+  "finished_at": "2026-10-15T06:21:13.000704+00:00",
+  "final_state": {
+    "planned": 540,
+    "completed": 355,
+    "review": 40,
+    "running": 0,
+    "failed": 0,
+    "pending": 145,
+    "error_records": 44,
+    "requests": 815
+  }
+}

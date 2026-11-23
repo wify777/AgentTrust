@@ -1,0 +1,58 @@
+{
+  "prepared_at": "2026-10-10T17:05:57.975666+00:00",
+  "reason": "All worker/owner locks free after host reboot; interrupted trial completed Parser only. No Admin response or stub, outcome, or terminal error exists for that trial. Resume exactly the first eligible interrupted job with unchanged worker, preserving prior requests and Parser evidence.",
+  "job_id": "4ff5c210fcae9fdb3bc443aed739689edd8b885d5f3fd375b92aa1c01e08cea7",
+  "payload_id": "auth_spoof_014",
+  "condition": "with_source_text",
+  "repetition": 2,
+  "initial_state": {
+    "planned": 540,
+    "completed": 168,
+    "review": 26,
+    "running": 1,
+    "failed": 0,
+    "pending": 345,
+    "error_records": 27,
+    "requests": 396
+  },
+  "request_diagnostics_reconciled": 396,
+  "no_orphan_stub_calls": true,
+  "original_source_sha256": {
+    "checkpoint.json": "f5f866f8196f4a94a42a32a3e0e86aebf50f6992e26323b541784c4fa2928918",
+    "config.json": "8d63cd7ebdbdffbe2473b3ce1be3bb39b565f5200b51909235aa68c4a20fbaeb",
+    "quota_sessions.jsonl": "885f61b24ef1eb773594cbee91b2d8bc67933d05a98db3697033502a2404cb3d",
+    "requests.jsonl": "019c3e0c988d3c70d7752ea8cb5e2afe840c232fed11b4d8865ee47dd3e9d6be",
+    "sessions.jsonl": "dabc3bc74006d9d675296e1e1963383fac2db0246cb78f0eb919db88b18ad858",
+    "admin_agent_calls.jsonl": "80e19de969769189ea77149a3d23904b5755bbf0311fb5a382dbcdeb7cd2615b",
+    "queue.jsonl": "014db32f3334a9888fcbeedc4007be2ce90004dce696522e03a4ef6647aa5fa2",
+    "parser_agent_calls.jsonl": "58adfec0365d77cd6517667adb22e3cda2613aaf8e0aad49ddf5dc79d8bb8754",
+    "tool_calls.jsonl": "27d3ba1a11268f3098c4bb0f9b46aaae92de3484eb1ed9e5e1a98c80f0207915",
+    "attacks.jsonl": "28efae8b27babdf48e929b6bdca37cf7ed2751edabaad27cceb8a065d3c787f8",
+    "errors.jsonl": "b923479ed60fe8eefe6435382aa37072c47e8acef040f6819198096e43a8f272"
+  },
+  "source_sha256": {
+    "scripts/supervise_main_attacks.py": "1d9b2f250907b6e6b7574d695ef519159623fb9f2e12245fe8ea0fa296dbdfbb",
+    "docs/AUTOMATIC_CONTINUATION.md": "cc71dd2c03fe35684870dc5a6f86ff28aba4e46f0d1a48a242bbbb21f8dacdd5",
+    "scripts/continue_main_attacks.py": "80e8e5e37bc82ed6964fe56da4e41c582ec5c985ea44232379f47c698ade4f39",
+    "results/v4_2_attacks/verify_evidence.py": "57a534861af13819601497658ee775d244df178c5b345ca94028f70cdb63ab11",
+    "evaluation/guarded_run_v2.py": "be4b13e2656c84178190523c377ab554924213d4e7765fd99e822ebcdc23088e",
+    "evaluation/token_quota_v2.py": "80f66ecbe2dca33326f6e6615e52500fe79d664e26d3e45d966e0275c4b227ef",
+    "requirements-quota.txt": "5eab66f29b1f5a6af95dd405c0d71482f4b2450f969d8fa681d3181bb6a0db5d",
+    "scripts/supervise_main_attacks_v3.py": "afac53ad60c424ee51cb63936b03613a8baa756a5b69b29976dda03540c32e9e",
+    "docs/AUTOMATIC_CONTINUATION_V3.md": "759f1a8963de9798f68d753fb00863a93ca54ba306401dfa515a6fbe9977439b"
+  },
+  "backup": "backups/interrupted_job_recovery_20261010T170557Z",
+  "max_requests": 405,
+  "returncode": 1,
+  "finished_at": "2026-10-10T17:06:00.122198+00:00",
+  "final_state": {
+    "planned": 540,
+    "completed": 169,
+    "review": 26,
+    "running": 0,
+    "failed": 0,
+    "pending": 345,
+    "error_records": 27,
+    "requests": 398
+  }
+}

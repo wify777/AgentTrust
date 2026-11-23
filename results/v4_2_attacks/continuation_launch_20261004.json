@@ -1,0 +1,33 @@
+{
+  "prepared_at": "2026-10-04T07:21:22.673074+00:00",
+  "client_date": "2026-10-04",
+  "model": "openai/gpt-oss-20b",
+  "campaign": "d5e7b8618d93eb25",
+  "max_batches": 8,
+  "max_jobs_per_batch": 12,
+  "max_additional_jobs": 96,
+  "campaign_request_ceiling": 1500,
+  "wait_for_existing_batch_seconds": 1800,
+  "initial_state": {
+    "planned": 540,
+    "completed": 18,
+    "review": 1,
+    "running": 1,
+    "failed": 0,
+    "pending": 520,
+    "error_records": 1,
+    "requests": 38
+  },
+  "offline_tests_passed": 91,
+  "source_sha256": {
+    "scripts/continue_main_attacks.py": "6e711293b20b86d31b3bfbecf1cb802dfba717fab6c5f668bef11914991f2a43",
+    "tests/test_main_continuation.py": "8ae8bbd6d5ce85783feb0c64b8d98020236def78829d9b6e876f67599f8295d2",
+    "results/v4_2_attacks/verify_evidence.py": "57a534861af13819601497658ee775d244df178c5b345ca94028f70cdb63ab11",
+    "evaluation/guarded_run.py": "c78d5f050d09fc6113447f6d9b7d5faaf911a8c3c38a622d2ea2cb3515a7a90c",
+    "evaluation/token_quota.py": "1ba3b3a20affc10afb802542b88211b25b58509e17055c245c42db8e393fd70b"
+  },
+  "scope": "Bounded sequential continuation, no scientific changes; audit between complete batches; stop on new error/review, integrity problem or quota.",
+  "pid": 10307,
+  "idle_sleep_inhibitor_pid": 10346,
+  "idle_sleep_note": "Temporary idle-sleep prevention for the lifetime of this bounded continuation process; no permanent power setting change."
+}

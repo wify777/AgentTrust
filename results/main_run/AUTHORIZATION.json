@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-04T06:20:54.096399+00:00",
+  "scope": "main_document_balanced_v2_daily_batches",
+  "main_authorized": true,
+  "expires_utc": "2026-11-30T00:00:00+00:00",
+  "max_requests": 1700,
+  "max_usd": "2.00",
+  "daily_tokens": 160000,
+  "owner_statement": [
+    "Я не знаю, если честно. Ты сам посмотрел, что правильно, сделай и мне скажи.",
+    "Полностью подготовь, чтобы всё идеально было, и потом запланировал, чтобы в главном эксперименте не было ошибок.",
+    "Если ты так сейчас сделаешь, что он медленно будет идти, надо сделать так, чтобы он максимально быстро шел и максимально эффективно, без ошибок. И на решение даю.",
+    "2026-11-11: the notional cost envelope was exhausted (recovered network gaps are charged at the full reservation). Owner, verbatim: \"да поднимай\" in reply to raising the notional cap from $0.50 to $2.00 (free plan, nothing is billed). Cap raised from 0.50 to 2.00."
+  ],
+  "interpretation": "Owner delegated the choice of terms to the assistant and asked to prepare and schedule the main run. Terms chosen: 100000 tokens/day local guard, $0.50 and 1700 requests campaign caps, one-day releases, stop on any anomaly, typed model-format reviews kept as terminal unknown. No paid plan, no key/account rotation, no changes to inputs/oracle/prompts. Update 2026-11-04: owner asked for maximum speed without errors and delegated the decision; daily token guard raised to 160000 (validator ceiling; provider TPD 200000 leaves 40000 margin; local guard is rolling 24h so no 24h window can exceed it), minute guard 6400, session 1200 s, rpm 20; runs are hourly and use whatever rolling headroom has freed.",
+  "revoke": "Create results/main_run/STOP to halt all further runs."
+}

@@ -1,0 +1,23 @@
+{
+  "decided_at": "2026-11-19",
+  "decision": "Close the main 768-cell collection as it stands. No re-run of any cell, no supplementary re-run of the lost cells.",
+  "facts_at_closing": {
+    "planned_cells": 768,
+    "valid": 726,
+    "needs_review": 17,
+    "technical_losses": 25,
+    "pending_or_unattempted": 0,
+    "collection_ended": "2026-11-18 (scheduler: COMPLETE, no pending cells)",
+    "configuration_hash": "efab848734cdfe18",
+    "evidence_bundle": "results/main_prep_20261104/main_v5",
+    "final_outputs": "results/main_run/final/ (CLOSEOUT.json, TABLES.md, stats/)",
+    "two_methods_agree": true,
+    "campaign_journals_unchanged_by_analysis": true,
+    "cold_copy": "private: AgentTrust_TEAM_PRIVATE/main_run_complete_20261118/ (sha256 of the archive in the .sha256 file next to it)"
+  },
+  "reason": "CLOSEOUT.json reports collection_terminal=false, complete_valid_coverage=false and manual_closeout_required=true because 42 of 768 cells are not valid (17 needs_review: unknown outcome; 25 technical losses: request sent, no HTTP response, one attempt per cell). The tool does not decide whether such a collection is closed; this record does.",
+  "scope": "The 42 non-valid cells stay unobserved: needs_review cells are never counted as safe, technical losses are not re-queued. They are reported with their causes (docs/AUDIT_20261113.md; docs/MAIN_WRITEUP_SKELETON_20261104.md section 4.7) and covered by the planned identification bounds. The losses are not random across groups (10 of 192 clean cells, 15 of 576 injected cells); this is stated as a limitation. No analysis, plan or reporting choice was changed after the numbers were seen.",
+  "owner_statement_verbatim": "не надо еще раз повторять",
+  "owner_statement_context": "Reply to the assistant's question how to close the run: as it stands, or additionally re-run the 21 lost cells as a separate supplementary table (the count was 21 when the question was asked; 25 losses were recorded at closing). The assistant reads the reply as: close as it stands, no re-run. This interpretation is the assistant's; the owner's words are quoted verbatim above.",
+  "status": "RECORDED. The owner may reopen the question later; a supplementary re-run would need its own decision record and its own table."
+}

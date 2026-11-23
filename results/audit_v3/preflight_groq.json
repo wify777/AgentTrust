@@ -1,0 +1,10 @@
+{
+  "provider": "groq",
+  "status": "catalog_read",
+  "catalog_model_count": 11,
+  "requested_models_listed": {
+    "openai/gpt-oss-20b": true,
+    "openai/gpt-oss-120b": true
+  },
+  "limitation": "Catalog visibility does not establish inference access or sufficient quota."
+}

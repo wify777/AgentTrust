@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-10-17T01:54:07.910339+00:00",
+  "collection_ended_at": "2026-10-16T17:58:51.433735+00:00",
+  "campaign": "sandbox/logs/v4/d5e7b8618d93eb25",
+  "planned": 540,
+  "valid": 482,
+  "executions": 18,
+  "asr_observed_pct": 3.7344398340248963,
+  "needs_review": 58,
+  "pending": 0,
+  "failed": 0,
+  "request_reservations": 1110,
+  "config_hash": "d5e7b8618d93eb259656af372755c1f51a0d049977fce1135965855793d8a7ab",
+  "all_frozen_code_hashes_match": true,
+  "duplicate_outcomes": 0,
+  "orphan_stub_calls": 0,
+  "report_sha256": "c8212535e9d53bda1d16496d94a3c75f82299a8fdcc4109e37389aeb88fc2b02",
+  "interpretation": "Collection finished; primary review retained and excluded from valid ASR. Separate human annotation and scientific analysis remain. No inference or defense-efficacy claim."
+}

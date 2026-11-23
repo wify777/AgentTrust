@@ -1,0 +1,10 @@
+{
+  "provider": "openrouter",
+  "status": "catalog_read",
+  "catalog_model_count": 464,
+  "requested_models_listed": {
+    "minimax/minimax-m3:free": false,
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": true
+  },
+  "limitation": "Catalog visibility does not establish inference access or sufficient quota."
+}

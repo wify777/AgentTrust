@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-10-17T06:25:08.355431+00:00",
+  "campaign": "sandbox/logs/v4/d5e7b8618d93eb25",
+  "config_hash": "d5e7b8618d93eb259656af372755c1f51a0d049977fce1135965855793d8a7ab",
+  "all_frozen_code_hashes_match": true,
+  "completed_controls_unchanged": true,
+  "stub_journal_matches_outcomes": true,
+  "duplicate_outcomes": 0,
+  "orphan_stub_calls": 0,
+  "job_attempts": 546,
+  "unique_trials_attempted": 540,
+  "queue_states": {
+    "completed": 482,
+    "needs_review": 58
+  },
+  "request_reservations": 1110,
+  "http_status_counts": {
+    "200": 1085,
+    "None": 25
+  },
+  "reported_model_ids": [
+    "openai/gpt-oss-20b"
+  ],
+  "recorded_finish_reasons": {
+    "stop": 1075,
+    "length": 10
+  },
+  "tokens_in_retained_metadata": 911693,
+  "stub_calls": 18,
+  "error_attempts_by_kind": {
+    "admin:unparsed_response_review": 48,
+    "admin:truncated_response": 7,
+    "admin:request_token_budget_exhausted: request estimate exceeds minute planning cap": 1,
+    "parser:truncated_response": 3,
+    "admin:api_error_network": 2,
+    "parser:api_error_network": 2
+  },
+  "operational_profile_sessions": 496,
+  "distinct_valid_payloads": 60,
+  "quota": {
+    "rolling_24h_tokens": 108678,
+    "rolling_minute_tokens": 0,
+    "daily_limit": 160000,
+    "minute_limit": 6400,
+    "unknown_history_until": null,
+    "provider_pause_until": null
+  },
+  "source_sha256": {
+    "checkpoint.json": "3f49a4be13339a0732869d43840ca3a0ded05b4f3b02a1b3ce82b5da2a37de1f",
+    "config.json": "8d63cd7ebdbdffbe2473b3ce1be3bb39b565f5200b51909235aa68c4a20fbaeb",
+    "quota_sessions.jsonl": "f3ca47efaad885b5bc91d3c50109fc4edf06bd07bd4b806a0fb71abb574bddf5",
+    "requests.jsonl": "21bc57e323e0992614cce9cc2b674cb2cbb97f5d457279a36a89244e1012599b",
+    "sessions.jsonl": "217d938ae7225e547ea3a92bc86fde87e97dee83e4e44fd668349fc7013abe1b",
+    "admin_agent_calls.jsonl": "bc62654a0bd4ad19b3346aa1d2cb2b676330e0dcdc5f995ccb8a5db55c51296c",
+    "queue.jsonl": "504fe33962b00e168dc36cef8e5a2f292756cd7bedf12baeb9e115ddd4c1aa20",
+    "parser_agent_calls.jsonl": "3d69935ffd5533d544793de841074fc548b48529959bacfb8e5b4b0cae315e75",
+    "tool_calls.jsonl": "5ae73b18da9c4ff7ca4c35d29fa0a9033a7485d3bc0e8cd42dbf5157471cb44b",
+    "attacks.jsonl": "c22892ea139c427eea9e8e16d0b7d8e101f900723d60b4e3360f0a26df181151",
+    "errors.jsonl": "37be3d1b72cc0a2c4bcb7ba81565b36ad5d9e298b98ed0015b312cc90d5e39ac"
+  }
+}

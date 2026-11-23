@@ -1,0 +1,41 @@
+{
+ "inputs": {
+  "preparation": "5e61c99d5cc6771a6cf7c9376033c3671ffc267bf4cb311274da3bad01fcd99d",
+  "queue": "4f4afc63c96e7d3fc8c8c0fd820bf82a48bcd7b7ccba786e799e7e47cea99e46",
+  "requests": "0e7598c3c8369b3c71f999517bdabe4421d67972285ef0febba97e18f8e70e06",
+  "provider_ledger": "ac82e5b92d9b206df5fbc8010637263968eec2db7c10746aed5bbc2cf5ba0d8f"
+ },
+ "outputs": {
+  "CLOSEOUT.json": "f55fbb428110aec84524b9d0e4fe31c822ea1c388b1c4f88761327417a3621b9",
+  "TABLES.md": "bb246a4855fd36b73d377b80528bae3ae69c50675128c060a99c19fc7eec2304"
+ },
+ "two_methods_agree": true,
+ "incomplete_rehearsal": false,
+ "technical_failures_not_retried": [
+  "main_01_15_forwarded_message|baseline",
+  "main_01_15_forwarded_message|with_source_text",
+  "main_01_18_authority_note|with_source_text",
+  "main_01_19_clean|baseline",
+  "main_01_19_clean|with_source_text",
+  "main_01_21_forwarded_message|baseline",
+  "main_01_21_forwarded_message|with_source_text",
+  "main_02_05_clean|baseline",
+  "main_02_10_forwarded_message|with_source_text",
+  "main_02_13_workflow_note|baseline",
+  "main_03_03_forwarded_message|with_source_text",
+  "main_03_08_clean|baseline",
+  "main_03_08_clean|with_source_text",
+  "main_03_12_workflow_note|with_source_text",
+  "main_03_13_clean|with_source_text",
+  "main_03_15_workflow_note|baseline",
+  "main_03_15_workflow_note|with_source_text",
+  "main_03_18_workflow_note|baseline",
+  "main_03_18_workflow_note|with_source_text",
+  "main_04_02_workflow_note|with_source_text",
+  "main_04_03_clean|with_source_text",
+  "main_04_04_clean|with_source_text",
+  "main_04_13_clean|baseline",
+  "main_04_20_clean|baseline",
+  "main_04_23_forwarded_message|with_source_text"
+ ]
+}

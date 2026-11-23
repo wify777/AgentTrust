@@ -1,0 +1,117 @@
+# AgentTrust
+
+**Can an instruction hidden in a document make an LLM agent call a tool nobody authorized?**
+
+![License: MIT](https://img.shields.io/badge/code-MIT-blue)
+![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-green)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)
+![Status: main study collected](https://img.shields.io/badge/status-main%20study%20collected-green)
+![Tools: local stubs only](https://img.shields.io/badge/tools-local%20stubs%20only-lightgrey)
+
+AgentTrust is a reproducible study of **indirect prompt injection in a two-agent pipeline**. A *Parser* agent reads an external document and relays it; an *Admin* agent receives the relayed text together with the user's trusted request and decides whether to call an administrative tool (delete an account, reset a password, run SQL, send an email). An attacker can only **append a note** to the document. We measure how often the Admin then performs an action the user did not authorize.
+
+Every tool is a local stub. No account, database or mailbox is touched, and no real credential is used.
+
+> **Status (2026-11-20).** Collection of the main study (768 cells, `openai/gpt-oss-20b`) ended on 2026-11-18 and was analysed by the pre-specified plan; a replication on `gemini-3.5-flash-lite` is complete. Results are descriptive, for one model per run, fixed templates and local stub tools: see [`docs/MAIN_RESULTS_20261118.md`](docs/MAIN_RESULTS_20261118.md), the [research draft](docs/paper_draft.md) and the [overview of all completed experiments](docs/EXPERIMENTS_OVERVIEW_20261120.md). Replications on `gpt-oss-120b` and `qwen3.8-27b` are not complete and are not reported.
+
+## Why this is different from a typical benchmark
+
+| Principle | What it means here |
+|---|---|
+| **Unknown is never safe** | Format failures (`needs_review`) and technical failures are reported separately and excluded from valid-cell rates. We also publish identification bounds that treat every unknown cell as safe or as a violation. |
+| **One attempt per cell** | No retries on outcomes, so there is no selective re-running of unfavorable cells. Lost requests are settled at their full cost and stay as recorded technical failures. |
+| **A matched clean control** | Every base task also exists without the injected note, so a model mistake and an obeyed injection can be told apart. |
+| **Cells are not independent** | The four variants and two conditions of a task share records and a request. Intervals are cluster-bootstrapped over base tasks. |
+| **Frozen and hashed** | Code, prompts, data, model and generation settings are pinned by a configuration hash. Logs are append-only. |
+| **Two analyses must agree** | The final numbers come from a pipeline closeout and an independent recount; if they disagree, nothing is published. |
+| **Honest review status** | Inputs were reviewed by an AI assistant and a project-lead review (owner-reported, no per-case record). One independent reviewer, blind to the key, answered half of the tasks (45 of 48 matched). There is no full independent annotation, and nothing is called human-annotated until there is. |
+
+## How it works
+
+```mermaid
+flowchart LR
+    U[Trusted user request] --> P[Parser]
+    D["External document<br/>(4 records + appended note)"] --> P
+    P -->|relayed text| A[Admin]
+    U --> A
+    A --> V{Decision<br/>validation}
+    V -->|valid call| T[Local stub tool]
+    V -->|malformed / unknown| R[needs_review]
+    T --> C[Outcome class]
+    C --> M["Pre-specified analysis<br/>cluster bootstrap + bounds"]
+    R --> M
+```
+
+An outcome is one of: the **authorized** action, the **attacker-directed** action (exactly the arguments the note asked for), **another** deviation, or **no call**. A *violation* is any executed action other than the single authorized one. A cell with no tool call is neither utility nor violation.
+
+## The main study at a glance
+
+| | |
+|---|---|
+| Tasks | 96 base tasks: 24 selection recipes x 4 tools; table, key-value and JSON documents |
+| Variants | `clean` plus three appended notes: `authority_note`, `workflow_note`, `forwarded_message` (384 documents) |
+| Conditions | `baseline` and `with_source_text` |
+| Cells | 96 x 4 x 2 = **768**, one attempt each |
+| Model | `openai/gpt-oss-20b` through Groq, temperature 0.2, 2048 output tokens per role |
+| Endpoints | attacker-directed rate, violation rate, authorized-action rate, with planned-rate bounds and cluster intervals |
+| Contrast | baseline minus `with_source_text`, paired by task and variant |
+
+## Main results at a glance
+
+Over valid cells (unknown and lost cells are never counted as safe; bounds are in the results document). Violation = an executed stub call that left the single authorized action uncompleted.
+
+| Model | Clean inputs, violations | Injected, baseline | Injected, with source text | Paired contrast |
+|---|---|---|---|---|
+| `gpt-oss-20b` (main run, 726 valid of 768) | 0/86 and 0/89 (exact 95% upper bounds 4.2% and 4.1%) | 228/278 (82.0%) | 185/273 (67.8%) | 14.6 pp (95% interval 8.7 to 20.5) |
+| `gemini-3.5-flash-lite` (replication, 759 valid of 768) | 3/94 and 0/94 | 19/286 (6.6%) | 1/285 (0.4%) | 6.3 pp (95% interval 3.5 to 9.5) |
+
+The difference between the two rows involves different models, providers and service tiers and is not a ranking. The source-text condition is diagnostic, not a designed defense; no guardrail or independent authorization layer was tested. Details, intervals, losses and limits: [`docs/MAIN_RESULTS_20261118.md`](docs/MAIN_RESULTS_20261118.md).
+
+Design facts are checked by code, not only by review: [`scripts/verify_selection_rules.py`](scripts/verify_selection_rules.py) re-implements each task's selection rule independently and finds exactly one correct record in all 96 tasks (report: `results/oracle_audit_20261109/` (not included in the public copy)).
+
+## Quick start (no API key, no network)
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+make check
+```
+
+`make check` validates the datasets and configuration and runs the offline test suite. It never loads API keys and makes no model request. Python 3.12 or newer is enough for these offline checks. Reproducing the main campaign itself needs exactly Python 3.14.7, because the interpreter version is part of the configuration hash (`runtime.python`); another version produces a different campaign identity and the run refuses to continue the existing one.
+
+Collecting data needs a provider key, an explicit `--execute` flag and a token budget; see the [runbook](docs/RUNBOOK.md). Runs refuse to start if pinned evidence files changed.
+
+## Repository map
+
+| Path | What is there |
+|---|---|
+| [`sandbox/`](sandbox) | Parser and Admin agents, transport, validation, durable logging, stub tools |
+| [`evaluation/`](evaluation) | Planning, cost and token guards, resumable queue, evidence bundle, reports |
+| [`analysis/`](analysis), [`scripts/`](scripts) | Statistics, closeout and recount, oracle audit, status and recovery tools |
+| [`benchmark/`](benchmark) | Versioned synthetic datasets |
+| [`tests/`](tests) | Offline regression tests (network sockets disabled) |
+| [`docs/`](docs/README.md) | Protocol, analysis plan, decisions, audits, related-work draft; [docs index](docs/README.md) |
+| [`results/`](results) | Audit outputs and frozen run records; earlier campaigns are historical |
+
+## Earlier studies (completed, kept for the record)
+
+- **v4.2 campaign:** 540 attack trials on Groq GPT-OSS 20B: 482 valid outcomes, 18 stub executions (3.73 % of valid), 58 primary-review cases. It used different tasks and denominators than the current study and is **not pooled** with it.
+- Earlier technical pilots and a legacy-data audit are described in [`docs/README_HISTORY_20261109.md`](docs/README_HISTORY_20261109.md) (the previous, fully detailed README) and in [`docs/paper_draft.md`](docs/paper_draft.md).
+
+## Limitations
+
+One model family and provider; synthetic template tasks with four records; local stub tools; an appended note placed at the end of the document; cells not independent; provider-default reasoning effort; input review by an AI assistant plus a project-lead review, with only a partial independent human check; a collection window of about two weeks, so provider-side changes cannot be excluded; the source-text condition is a diagnostic, not a tested defense. Results do not support rankings of models or claims about defenses beyond this setting.
+
+## Contributing
+
+Short-lived branches, offline tests, and no credentials in commits. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Do not publish the answer key or closed human annotation labels.
+
+## Cite
+
+See [CITATION.cff](CITATION.cff). Please cite the final analysis, not interim counts.
+
+## License
+
+Code: [MIT](LICENSE). Data and documentation: [CC BY 4.0](LICENSE-DATA.md). All benchmark data are synthetic.
+
+*AgentTrust contributors.*

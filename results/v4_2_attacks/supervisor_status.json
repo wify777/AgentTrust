@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-10-16T17:58:51.433735+00:00",
+  "profile": "main-supervisor-v3",
+  "event": "stopped",
+  "reason": "job_bound_reached",
+  "state": {
+    "planned": 540,
+    "completed": 482,
+    "review": 58,
+    "running": 0,
+    "failed": 0,
+    "pending": 0,
+    "error_records": 63,
+    "requests": 1110
+  }
+}

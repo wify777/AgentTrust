@@ -1,0 +1,10 @@
+{
+  "provider": "google",
+  "status": "catalog_read",
+  "catalog_model_count": 61,
+  "requested_models_listed": {
+    "gemini-3.6-flash": true,
+    "gemini-flash-latest": true
+  },
+  "limitation": "Catalog visibility does not establish inference access or sufficient quota."
+}

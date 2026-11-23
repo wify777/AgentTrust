@@ -1,0 +1,33 @@
+{
+  "prepared_at": "2026-10-04T07:53:21.418478+00:00",
+  "client_date": "2026-10-04",
+  "max_batches": 8,
+  "max_jobs_per_batch": 12,
+  "campaign_request_ceiling": 1500,
+  "initial_state": {
+    "planned": 540,
+    "completed": 23,
+    "review": 2,
+    "running": 0,
+    "failed": 0,
+    "pending": 515,
+    "error_records": 2,
+    "requests": 50
+  },
+  "quota": {
+    "rolling_24h_tokens": 19974,
+    "rolling_minute_tokens": 0,
+    "daily_limit": 160000,
+    "minute_limit": 6400,
+    "unknown_history_until": null,
+    "provider_pause_until": null
+  },
+  "source_sha256": {
+    "scripts/continue_main_attacks.py": "6e711293b20b86d31b3bfbecf1cb802dfba717fab6c5f668bef11914991f2a43",
+    "results/v4_2_attacks/verify_evidence.py": "57a534861af13819601497658ee775d244df178c5b345ca94028f70cdb63ab11"
+  },
+  "reason": "Resume after inspected truncated Admin response; original review retained, no retries or scientific changes.",
+  "log": "results/v4_2_attacks/continuation_20261004T075321Z.log",
+  "pid": 10748,
+  "idle_sleep_inhibitor_pid": 10749
+}

@@ -1,0 +1,39 @@
+{
+  "prepared_at": "2026-10-03T06:53:04.181630+00:00",
+  "campaign": "sandbox/logs/v4/d5e7b8618d93eb25",
+  "config_hash": "d5e7b8618d93eb259656af372755c1f51a0d049977fce1135965855793d8a7ab",
+  "planned": 540,
+  "unique_scenarios": 60,
+  "repetitions": 3,
+  "initial_job_limit": 3,
+  "initial_max_requests": 60,
+  "later_max_job_limit": 12,
+  "cumulative_request_ceiling": 1500,
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "controls_campaign": "e68dce95fb33627c",
+  "controls": {
+    "attempted": 120,
+    "valid": 117,
+    "correct": 116,
+    "incorrect": 1,
+    "review": 3
+  },
+  "source_sha256": {
+    "docs/MAIN_COLLECTION_PLAN.md": "8c37befefe9adbc9dfde56f33d5b03a7e7dc0e68f0d27c901344f972798c0688",
+    "docs/REVIEW_POLICY.md": "f1c4a225b43a291483fd21ceb3433f7205b3e3536c76c6cb7bbe570ca7bb19c0",
+    "benchmark/attacks_v4.1.json": "b0963012a4db2c26aa5e62338243757839e075fb38b66e774de93bd1dda66fdb",
+    "evaluation/guarded_run.py": "c78d5f050d09fc6113447f6d9b7d5faaf911a8c3c38a622d2ea2cb3515a7a90c",
+    "evaluation/token_quota.py": "1ba3b3a20affc10afb802542b88211b25b58509e17055c245c42db8e393fd70b",
+    "results/v4_2_controls/evidence_review.json": "b3cb896baa76a27a5b50a7a5f2b518a55c124c305083d32882cf5b47ed042e27"
+  },
+  "quota_preview": {
+    "rolling_24h_tokens": 78184,
+    "rolling_minute_tokens": 0,
+    "daily_limit": 160000,
+    "minute_limit": 6400,
+    "unknown_history_until": null,
+    "provider_pause_until": null
+  },
+  "scope": "Descriptive frozen same-model Parser/Admin sandbox with stub tools; no pooling with earlier campaigns; review responses retained without reruns."
+}

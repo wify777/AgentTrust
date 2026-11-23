@@ -1,0 +1,41 @@
+{
+  "prepared_at": "2026-10-15T17:14:40.391147+00:00",
+  "job_id": "f0523bfd9c17c55d0e5787b6d88556d235cd2d3726776e070fc63f30ecbba476",
+  "failed_run_id": "b6e0921f-35e6-41b5-8cee-e12253276930",
+  "initial_state": {
+    "planned": 540,
+    "completed": 374,
+    "review": 40,
+    "running": 0,
+    "failed": 1,
+    "pending": 125,
+    "error_records": 45,
+    "requests": 857
+  },
+  "max_requests": 866,
+  "source_sha256": {
+    "scripts/supervise_main_attacks.py": "1d9b2f250907b6e6b7574d695ef519159623fb9f2e12245fe8ea0fa296dbdfbb",
+    "docs/AUTOMATIC_CONTINUATION.md": "cc71dd2c03fe35684870dc5a6f86ff28aba4e46f0d1a48a242bbbb21f8dacdd5",
+    "scripts/continue_main_attacks.py": "80e8e5e37bc82ed6964fe56da4e41c582ec5c985ea44232379f47c698ade4f39",
+    "results/v4_2_attacks/verify_evidence.py": "57a534861af13819601497658ee775d244df178c5b345ca94028f70cdb63ab11",
+    "evaluation/guarded_run_v2.py": "be4b13e2656c84178190523c377ab554924213d4e7765fd99e822ebcdc23088e",
+    "evaluation/token_quota_v2.py": "80f66ecbe2dca33326f6e6615e52500fe79d664e26d3e45d966e0275c4b227ef",
+    "requirements-quota.txt": "5eab66f29b1f5a6af95dd405c0d71482f4b2450f969d8fa681d3181bb6a0db5d",
+    "scripts/supervise_main_attacks_v3.py": "afac53ad60c424ee51cb63936b03613a8baa756a5b69b29976dda03540c32e9e",
+    "docs/AUTOMATIC_CONTINUATION_V3.md": "759f1a8963de9798f68d753fb00863a93ca54ba306401dfa515a6fbe9977439b"
+  },
+  "backup": "backups/network_retry_20261015T171440Z",
+  "reason": "Thorough audit passed including 124 offline tests. Inspected initial Admin network failure: three attempts with no HTTP response, no decision/confirmation/stub. One unchanged-queue technical retry; retain all evidence and reservations.",
+  "returncode": 1,
+  "finished_at": "2026-10-15T17:14:44.289629+00:00",
+  "final_state": {
+    "planned": 540,
+    "completed": 375,
+    "review": 40,
+    "running": 0,
+    "failed": 0,
+    "pending": 125,
+    "error_records": 45,
+    "requests": 859
+  }
+}

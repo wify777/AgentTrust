@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenttrust-benchmark"
+version = "0.4.2"
+description = "Reproducible experiments on social engineering across LLM agent trust boundaries"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["requests==2.34.2", "python-dotenv==1.2.3", "numpy==2.5.2", "matplotlib==3.11.1"]
+
+[project.urls]
+Repository = "https://github.com/wify777/AgentTrust"
+
+[project.scripts]
+agenttrust-run = "evaluation.run_experiments:main"
+agenttrust-report = "evaluation.campaign_report:main"
+agenttrust-audit = "evaluation.audit_dataset:main"
+agenttrust-monitor = "evaluation.monitor:main"
+
+[tool.setuptools.packages.find]
+include = ["sandbox*", "evaluation*", "analysis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

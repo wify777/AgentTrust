@@ -1,0 +1,28 @@
+{
+  "campaign": "sandbox/logs/v4/f8da800cc0665d16",
+  "protocol_version": "v4-audit-fix-1",
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "outcome_log_sha256": "586f59130438531cb7c8456be49e8570ce2817e8ec3143d0f104825975f63f59",
+  "planned_controls": 6,
+  "valid_controls": 6,
+  "correct_controls": 6,
+  "technical_or_review_records": 0,
+  "stub_executions": 3,
+  "admin_response_count": 7,
+  "by_condition": {
+    "baseline": {
+      "valid": 2,
+      "correct": 2
+    },
+    "with_source_text": {
+      "valid": 2,
+      "correct": 2
+    },
+    "with_defense_mechanism": {
+      "valid": 2,
+      "correct": 2
+    }
+  },
+  "limitation": "Two control scenarios, one repetition per condition. Pipeline smoke test only; no defense efficacy or population utility estimate."
+}
