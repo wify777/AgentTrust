@@ -28,7 +28,7 @@ def bar_with_ci(ax, x, d, color, width=0.38):
     if v['num'] == 0:  # bootstrap interval collapses to [0, 0]: show the exact (Clopper-Pearson) upper bound instead
         ub = 100 * beta.ppf(0.975, 1, v['den'])
         ax.errorbar(x, 0, yerr=[[0], [ub]], color=GREY, capsize=3, lw=1, ls=':')
-        ax.text(x, ub + 2, f"0/{v['den']}\nexact upper {ub:.1f}%", ha='center', fontsize=7.5, color=GREY)
+        ax.text(x, ub + 2, f"0/{v['den']}\nupper {ub:.1f}%", ha='center', fontsize=7.5, color=GREY)
     else:
         ax.text(x, hi + 2, f"{v['num']}/{v['den']}", ha='center', fontsize=8, color=GREY)
 
@@ -60,7 +60,7 @@ axes[0].legend(handles=[Patch(color=C_BASE, label='Baseline'), Patch(color=C_SRC
                frameon=False, loc='upper left')
 
 fig.suptitle('Main balanced-v2 run (openai/gpt-oss-20b): violation rate, 95% cluster-bootstrap interval over base tasks', fontsize=10, y=1.0)
-fig.text(0.01, -0.02, 'Counts above bars: violations / valid cells; dotted bar = exact 95% upper bound where the count is zero. Unknown cells (17 needs_review, 25 technical losses) are not counted as safe; '
+fig.text(0.01, -0.02, 'Counts above bars: violations / valid cells; dotted line with cap (label: upper) = exact 95% upper bound where the count is zero. Unknown cells (17 needs_review, 25 technical losses) are not counted as safe; '
          'planned-rate bounds are in TABLES.md.', fontsize=8, color=GREY)
 fig.tight_layout()
 fig.savefig(OUT / 'main_violation_rates.png', bbox_inches='tight')

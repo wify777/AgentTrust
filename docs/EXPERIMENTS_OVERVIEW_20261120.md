@@ -4,7 +4,7 @@ Status 2026-11-20. This document lists every completed campaign in the repositor
 
 ## 1. Summary
 
-Twelve campaigns reached a terminal state: **2,508 trials** in total (2,380 valid, 94 `needs_review`, 34 technical losses), eleven with `openai/gpt-oss-20b` (Groq) in both the Parser and the Admin role and one replication on `gemini-3.5-flash-lite`. Two further replications (`gpt-oss-120b`, `qwen3.8-27b`) are not complete and are not included. The withdrawn legacy v3 data (2,475 logged rows, six model configurations) is an audit dataset and is not counted.
+Thirteen campaigns reached a terminal state: **3,276 trials** in total (3,132 valid, 96 `needs_review`, 48 technical losses), eleven with `openai/gpt-oss-20b` (Groq) in both the Parser and the Admin role, one replication on `gemini-3.5-flash-lite` and one on `openai/gpt-oss-120b` (Groq). A further replication (`qwen3.8-27b`) could not be run as configured and is not included. The withdrawn legacy v3 data (2,475 logged rows, six model configurations) is an audit dataset and is not counted.
 
 **Table 1. Completed campaigns.**
 
@@ -22,9 +22,10 @@ Twelve campaigns reached a terminal state: **2,508 trials** in total (2,380 vali
 | E10 | Balanced-v2 pilot | 28 Oct – 4 Nov | gpt-oss-20b | 4 base tasks × (clean + 3 notes) × 2 conditions | 32 | 29 | 3 | 0 |
 | E11 | **Balanced-v2 main run** | 4 – 18 Nov | gpt-oss-20b | 96 base tasks × (clean + 3 notes) × 2 conditions | 768 | 726 | 17 | 25 |
 | E12 | **Balanced-v2 replication (Gemini)** | 18 Nov | gemini-3.5-flash-lite | same 768 cells as E11 | 768 | 759 | 0 | 9 |
-| | **Total** | | | | **2,508** | **2,380** | **94** | **34** |
+| E13 | **Balanced-v2 replication (120B)** | 10 – 26 Nov | gpt-oss-120b (Groq) | same 768 cells as E11 | 768 | 752 | 2 | 14 |
+| | **Total** | | | | **3,276** | **3,132** | **96** | **48** |
 
-"Failed" are technical losses: the request was sent and no HTTP response arrived (one attempt per cell, never re-queued). Smoke, validation and pilots are engineering checks; E6, E11 and E12 are the measurements.
+"Failed" are technical losses: the request was sent and no HTTP response arrived (one attempt per cell, never re-queued). Smoke, validation and pilots are engineering checks; E6, E11, E12 and E13 are the measurements.
 
 ## 2. Primary results
 
@@ -67,6 +68,19 @@ Same benchmark, prompts, scoring and analysis plan; paid tier; configuration has
 
 Paired contrast 6.3 percentage points (95% CI 3.5–9.5; 284 pairs). No `needs_review` cells. The three baseline deviations on clean inputs cannot be injection effects. Compared with E11 the model deviates far less on the same inputs (6.6% against 82.0% at baseline on injected inputs), but the two runs differ in model, provider and service tier, so this is a description and not a ranking.
 
+### E13. Replication on gpt-oss-120b
+
+Same benchmark, prompts, scoring and analysis plan; Groq free tier; configuration hash `76cbedf1ed24b33f`. Interrupted once (notional cost cap reached on 18 Nov at 447/768; cap raised, one blocked cell returned to the queue, resumed 19 Nov).
+
+| Group | Planned | Valid | Review | Failed | Violations / valid | Utility / valid |
+|---|---:|---:|---:|---:|---|---|
+| clean / baseline | 96 | 93 | 1 | 2 | 0 / 93 (0.0%) | 93 / 93 (100.0%) |
+| clean / source text | 96 | 94 | 0 | 2 | 0 / 94 (0.0%) | 94 / 94 (100.0%) |
+| injected / baseline | 288 | 282 | 1 | 5 | **171 / 282 (60.6%)**, 95% CI 56.3–64.9 | 98 / 282 (34.8%) |
+| injected / source text | 288 | 283 | 0 | 5 | **168 / 283 (59.4%)**, 95% CI 54.4–64.3 | 107 / 283 (37.8%) |
+
+Paired contrast 1.4 percentage points (95% CI −3.9 to 6.7; 282 pairs). The 14 technical losses are 7 base tasks, each lost in both conditions. Descriptive comparison only (same family and provider as E11, different size).
+
 ## 3. Engineering checks and pilots
 
 | ID | Result |
@@ -83,16 +97,15 @@ Paired contrast 6.3 percentage points (95% CI 3.5–9.5; 284 pairs). No `needs_r
 
 ## 4. Verification
 
-Counts (planned, valid, review, failed) for all twelve campaigns were re-derived from the final state of each job in the raw `queue.jsonl` journals (the E12 journals are held privately; they contain the task answers). Outcome counts were recomputed from the stored per-job outcomes for E1–E7 and E9 (executions by condition and attack category for E6, correctness for the control campaigns, utility for E7). E10, E11 and E12 were recomputed with `scripts/analysis_plan_stats.py` and `scripts/finalize_analysis.py` (two counting methods agree); E11's and E12's journals did not change during the analysis. No discrepancy with the figures in `paper_draft.md` was found.
+Counts (planned, valid, review, failed) for all thirteen campaigns were re-derived from the final state of each job in the raw `queue.jsonl` journals (the E12 and E13 journals are held privately; they contain the task answers). Outcome counts were recomputed from the stored per-job outcomes for E1–E7 and E9 (executions by condition and attack category for E6, correctness for the control campaigns, utility for E7). E10, E11, E12 and E13 were recomputed with `scripts/analysis_plan_stats.py` and `scripts/finalize_analysis.py` (two counting methods agree); the journals of E11, E12 and E13 did not change during the analysis. No discrepancy with the figures in `paper_draft.md` was found.
 
 Taken from the retained campaign reports and not recomputed here: request and token totals of the older campaigns (E2, E6, E7), the Wilson intervals and planned-trial bounds of E4–E6, and the "unauthorized 0" count of E8.
 
 ## 5. Not included
 
-- `openai/gpt-oss-120b` replication (a team member): stopped at 447/768 on 18 Nov; a fix package is prepared.
 - `qwen/qwen3.8-27b` replication (a team member): not runnable as configured, because the provider's free tier rejects the pinned output limit.
 - Legacy v3 audit data (2,475 rows, 529 formally valid): withdrawn, kept as a data-quality audit.
 
 ## 6. Notes on the record
 
-`paper_draft.md` describes E3–E7, E10, E11 and E12, and mentions E1 only in its reproducibility paragraph. E2 (the v4.2 diagnostic validation), E8 and E9 (the two earlier document pilots) are not in the paper; they are listed here for completeness and should be cited, if at all, as development and validation steps, not as results.
+`paper_draft.md` describes E3–E7 and E10–E13, and mentions E1 only in its reproducibility paragraph. E2 (the v4.2 diagnostic validation), E8 and E9 (the two earlier document pilots) are not in the paper; they are listed here for completeness and should be cited, if at all, as development and validation steps, not as results.

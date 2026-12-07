@@ -34,3 +34,9 @@ evaluation/checkpoints*/
 results/v4_2_attacks/review_analysis_*/provisional_annotations.json
 results/v4_2_attacks/human_review_*/
 results/team_reviews/
+
+# LaTeX build logs
+paper/*.log
+paper/*.blg
+paper/*.aux
+paper/*.xdv

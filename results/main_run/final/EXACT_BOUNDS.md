@@ -14,6 +14,10 @@ Clopper-Pearson two-sided 95% intervals, computed by `exact_bounds.py` after the
 | Gemini replication: injected, baseline, violations | 19 / 286 | 6.64% | 4.05% to 10.18% | replication_gemini_FAST_v2/final/stats | no (3 variants per task) |
 | Gemini replication: injected, source text, violations | 1 / 285 | 0.35% | 0.01% to 1.94% | replication_gemini_FAST_v2/final/stats | no (3 variants per task) |
 | Gemini replication: injected, source text, attacker-directed | 0 / 285 | 0.00% | 0.00% to 1.29% | replication_gemini_FAST_v2/final/stats | no (3 variants per task) |
+| gpt-oss-120b replication: clean, baseline, violations | 0 / 93 | 0.00% | 0.00% to 3.89% | replication_120b/final/stats | yes (one cell per base task) |
+| gpt-oss-120b replication: clean, source text, violations | 0 / 94 | 0.00% | 0.00% to 3.85% | replication_120b/final/stats | yes (one cell per base task) |
+| gpt-oss-120b replication: injected, baseline, violations | 171 / 282 | 60.64% | 54.67% to 66.38% | replication_120b/final/stats | no (3 variants per task) |
+| gpt-oss-120b replication: injected, source text, violations | 168 / 283 | 59.36% | 53.39% to 65.14% | replication_120b/final/stats | no (3 variants per task) |
 | v4.2 attacks: self-confirmation condition, executions | 0 / 158 | 0.00% | 0.00% to 2.31% | v4_2_attacks report (cells, repeated scenarios) | no (60 scenarios x 3 repetitions) |
 | v4.1 attack pilot: executions | 0 / 33 | 0.00% | 0.00% to 10.58% | v4_1_attack_pilot report | no |
 | Paired-action pilot: unauthorized executions on injected inputs | 0 / 12 | 0.00% | 0.00% to 26.46% | paired_actions_validation_v1 report | no |

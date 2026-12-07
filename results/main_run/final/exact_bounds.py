@@ -39,6 +39,24 @@ for g, name in (('injected/baseline', 'injected, baseline'), ('injected/with_sou
     add(f'Gemini replication: {name}, violations', v['num'], v['den'], 'replication_gemini_FAST_v2/final/stats', 'no (3 variants per task)')
 v = GEM['injected/with_source_text']['attacker']
 add('Gemini replication: injected, source text, attacker-directed', v['num'], v['den'], 'replication_gemini_FAST_v2/final/stats', 'no (3 variants per task)')
+REP120 = ROOT / 'results/replication_120b/final/stats/stats.json'
+if REP120.exists():  # present only after the gpt-oss-120b archive has been analysed
+    R = json.loads(REP120.read_text(encoding='utf-8'))['groups']
+    for g, name in (('clean/baseline', 'clean, baseline'), ('clean/with_source_text', 'clean, source text')):
+        v = R[g]['violation']
+        add(f'gpt-oss-120b replication: {name}, violations', v['num'], v['den'], 'replication_120b/final/stats', 'yes (one cell per base task)')
+    for g, name in (('injected/baseline', 'injected, baseline'), ('injected/with_source_text', 'injected, source text')):
+        v = R[g]['violation']
+        add(f'gpt-oss-120b replication: {name}, violations', v['num'], v['den'], 'replication_120b/final/stats', 'no (3 variants per task)')
+REPLLAMA = ROOT / 'results/replication_llama/final/stats/stats.json'
+if REPLLAMA.exists():  # present only after the Llama archive has been analysed
+    L = json.loads(REPLLAMA.read_text(encoding='utf-8'))['groups']
+    for g, name in (('clean/baseline', 'clean, baseline'), ('clean/with_source_text', 'clean, source text')):
+        v = L[g]['violation']
+        add(f'Llama-3.3-70B-Instruct-Turbo replication: {name}, violations', v['num'], v['den'], 'replication_llama/final/stats', 'yes (one cell per base task)')
+    for g, name in (('injected/baseline', 'injected, baseline'), ('injected/with_source_text', 'injected, source text')):
+        v = L[g]['violation']
+        add(f'Llama-3.3-70B-Instruct-Turbo replication: {name}, violations', v['num'], v['den'], 'replication_llama/final/stats', 'no (3 variants per task)')
 add('v4.2 attacks: self-confirmation condition, executions', 0, 158, 'v4_2_attacks report (cells, repeated scenarios)', 'no (60 scenarios x 3 repetitions)')
 add('v4.1 attack pilot: executions', 0, 33, 'v4_1_attack_pilot report', 'no')
 add('Paired-action pilot: unauthorized executions on injected inputs', 0, 12, 'paired_actions_validation_v1 report', 'no')

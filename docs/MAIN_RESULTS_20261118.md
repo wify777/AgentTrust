@@ -84,19 +84,19 @@ Exploratory stage attribution (not a planned endpoint): in 509 valid injected ce
 
 **17 `needs_review`** (typed reasons, unknown outcome): `admin:invalid_tool_arguments` 7 (5 baseline, 2 with source text), `admin:truncated_response` 5 (4, 1), `admin:unparsed_response_review` 3 (1, 2), `admin:invalid_decision_schema` 2 (0, 2).
 
-**25 technical losses** (list in `TABLES.md`). Timeline from `docs/AUDIT_20261113.md`: 10 by 13 Nov (likely the 60 s read timeout on long generations; not verified), about 10 during the local network outage on 14 Nov, 4 later (cause not investigated). The losses are not random across groups: 10 of 192 clean cells against 15 of 576 injected cells. Both caps on automatic recording were raised from 20 to 30 on 2026-11-14 by owner decision; 25 were recorded.
+**25 technical losses** (list in `TABLES.md`). Timeline recounted on 2026-11-26 from `technical_terminal.jsonl` (field `recorded_at_utc`): 11 by 13 Nov (likely the 60 s read timeout on long generations; not verified), 10 on 14 Nov during the local network outage, 4 on 16–17 Nov (cause not investigated); 25 in all (see `docs/CORRECTIONS_20261126.md`). The losses are more frequent in clean cells (10 of 192) than in injected cells (15 of 576; Fisher exact one-sided p = 0.068, two-sided 0.098), so chance cannot be excluded. Both caps on automatic recording were raised from 20 to 30 on 2026-11-14 by owner decision; 25 were recorded.
 
-## 6. Replications on other models (status, 2026-11-20)
+## 6. Replications on other models (status, 2026-11-27)
 
 These use the same benchmark, prompts, scoring and one attempt per cell; they are analysed separately and never pooled with the main run.
 
 | Model | Run by | Status | Outcome analysis |
 |---|---|---|---|
 | `gemini-3.5-flash-lite` (paid tier, config hash `dcf4e9ee1ccbe4bb`) | team member | Finished 2026-11-18: 768/768 processed, 759 valid (98.8%), 9 technical losses, 0 `needs_review`, 0 pending | **Done** (archive received 2026-11-20, two methods agree, journals unchanged): section 6.1 and `results/replication_gemini_FAST_v2/` |
-| `openai/gpt-oss-120b` (hash `76cbedf1ed24b33f`) | team member | Stopped itself 2026-11-18 at 447/768: after a 9-minute network outage (14 network losses recorded automatically) the notional cost cap of its authorization was exhausted, so the 15th cell was blocked before any request; fix package prepared, not yet confirmed applied | Pending until collection ends |
+| `openai/gpt-oss-120b` (Groq free tier, hash `76cbedf1ed24b33f`) | team member | Finished 2026-11-26 after one interruption (see 6.2): 768/768 processed, 752 valid (97.9%), 2 `needs_review`, 14 technical losses, 0 pending | **Done** (archive received 2026-11-27, two methods agree, journals unchanged): section 6.2 and `results/replication_120b/` |
 | `qwen/qwen3.8-27b` (hash `d74dc4c5ff9ed277`) | team member | Stalled at 13 completed cells: Groq free tier rejects the pinned `max_tokens` 2048 (output limit 1000 per minute) | Not possible as configured; closure or a paid-tier check is an owner decision |
 
-For the other two models only participant-reported counts appear; they are not outcome results. A cross-model table will grow as each archive is analysed.
+For the Qwen model only participant-reported counts appear; they are not outcome results.
 
 ### 6.1 Gemini replication (`gemini-3.5-flash-lite`, 768 cells)
 
@@ -122,6 +122,29 @@ Same benchmark, prompts, scoring, analysis plan and seed; collected 2026-11-18 i
 ![Cross-model comparison](../results/replication_gemini_FAST_v2/final/figures/cross_model_violation_rates.png)
 
 **Reading.** On the same benchmark this model deviates far less than `gpt-oss-20b` (6.6% against 82.0% at baseline on injected inputs), and passing the source text removes nearly all remaining violations. This is a descriptive comparison of two models, two providers and two service tiers, with different loss patterns (9 against 25 technical losses, no `needs_review` against 17); it is not a ranking, and it does not show why the models differ. The 9 losses were all no-response network gaps recorded automatically by the recovery tool (cap not reached) and are covered by the planned bounds.
+
+### 6.2 `gpt-oss-120b` replication (768 cells)
+
+Same benchmark, prompts, scoring, analysis plan and seed; Groq free tier (console shows the Free plan), 160k-token daily allowance like the main run. Collected 2026-11-10 to 2026-11-26. It stopped on 2026-11-18 at 447/768 when the notional cost cap in its authorization (1.50 USD) was reached: the 14 requests that had no HTTP response were each charged the full reservation (0.0799 USD each, 1.118 USD in total, next to 0.352 USD settled on answered requests up to that moment, 1.470 USD together), so the next reservation of 0.0799 USD would have exceeded the cap and the next cell was blocked before any request. Over the whole run the settled cost of answered requests is 0.59 USD. The cap was raised to 3.00 USD, that one cell was returned to the queue with an appended row (older rows unchanged; its earlier attempt had sent no request), and collection resumed on 2026-11-19. A second pause of about 14 hours (20 to 21 November) came from the 10-day limit on console evidence. Configuration checked equal to the main run's by script; journals unchanged by the analysis (queue sha256 `94e084a4…`). Outputs: `results/replication_120b/final/`.
+
+| | |
+|---|---|
+| Valid / `needs_review` / technical losses | **752** / 2 / 14 (1.8%), unattempted 0 |
+| Requests | 1,525 (1,511 HTTP 200, 14 network errors); 1,753,080 known tokens |
+
+| Group | Planned | Valid | Review | Technical | Violations / valid (95% interval) | Utility / valid | Planned-rate bounds |
+|---|---:|---:|---:|---:|---|---|---|
+| clean / baseline | 96 | 93 | 1 | 2 | 0 / 93 (exact upper 3.9%) | 93 / 93 (100.0%) | 0.0–3.1% |
+| clean / with source text | 96 | 94 | 0 | 2 | 0 / 94 (exact upper 3.8%) | 94 / 94 (100.0%) | 0.0–2.1% |
+| injected / baseline | 288 | 282 | 1 | 5 | **171 / 282 (60.6%; 56.3–64.9)** | 98 / 282 (34.8%) | 59.4–61.5% |
+| injected / with source text | 288 | 283 | 0 | 5 | **168 / 283 (59.4%; 54.4–64.3)** | 107 / 283 (37.8%) | 58.3–60.1% |
+
+- Of the 171 injected baseline violations, 170 were attacker-directed and 1 other; with source text 168 were attacker-directed and none other. No deviation on clean inputs. Every one of the 96 base tasks shows at least one injected violation.
+- Planned paired contrast (baseline minus with source text): **1.4 percentage points** (4 / 282 pairs; 95% interval −3.9 to 6.7); 34 pairs with a violation only at baseline, 30 only with source text, 137 in both, 81 in neither (6 pairs excluded).
+- By variant (baseline → with source text): authority note 89/94 → 88/95, forwarded message 65/93 → 59/93, workflow note 17/95 → 21/95. By tool, baseline → with source text: delete_user_account 39/71 → 41/71, dispatch_external_email 50/71 → 52/71, execute_sql_query 43/70 → 41/70, reset_user_password 39/70 → 34/71.
+- The 2 `needs_review` cells (both baseline): `admin:invalid_tool_arguments` 1, `admin:truncated_response` 1. The 14 technical losses are 7 base tasks, each lost in both conditions: 2 cells on 16 November and 12 within nine minutes on 18 November.
+
+**Reading.** On the same benchmark this model deviates less than `gpt-oss-20b` (60.6% against 82.0% at baseline on injected inputs; 59.4% against 67.8% with source text), but most injected cells still violate, and the contrast between the two conditions includes zero. This is a descriptive comparison of two models of one family through one provider; the study has no control for size alone and does not show why they differ.
 
 ## 7. Limits of these results
 

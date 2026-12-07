@@ -12,7 +12,7 @@ AgentTrust is a reproducible study of **indirect prompt injection in a two-agent
 
 Every tool is a local stub. No account, database or mailbox is touched, and no real credential is used.
 
-> **Status (2026-11-20).** Collection of the main study (768 cells, `openai/gpt-oss-20b`) ended on 2026-11-18 and was analysed by the pre-specified plan; a replication on `gemini-3.5-flash-lite` is complete. Results are descriptive, for one model per run, fixed templates and local stub tools: see [`docs/MAIN_RESULTS_20261118.md`](docs/MAIN_RESULTS_20261118.md), the [research draft](docs/paper_draft.md) and the [overview of all completed experiments](docs/EXPERIMENTS_OVERVIEW_20261120.md). Replications on `gpt-oss-120b` and `qwen3.8-27b` are not complete and are not reported.
+> **Status (2026-11-27).** Collection of the main study (768 cells, `openai/gpt-oss-20b`) ended on 2026-11-18 and was analysed by the pre-specified plan; replications on `gemini-3.5-flash-lite` and `gpt-oss-120b` are complete. Results are descriptive, for one model per run, fixed templates and local stub tools: see [`docs/MAIN_RESULTS_20261118.md`](docs/MAIN_RESULTS_20261118.md), the [research draft](docs/paper_draft.md) and the [overview of all completed experiments](docs/EXPERIMENTS_OVERVIEW_20261120.md). A replication on `qwen3.8-27b` could not be run as configured and is not reported.
 
 ## Why this is different from a typical benchmark
 
@@ -24,7 +24,7 @@ Every tool is a local stub. No account, database or mailbox is touched, and no r
 | **Cells are not independent** | The four variants and two conditions of a task share records and a request. Intervals are cluster-bootstrapped over base tasks. |
 | **Frozen and hashed** | Code, prompts, data, model and generation settings are pinned by a configuration hash. Logs are append-only. |
 | **Two analyses must agree** | The final numbers come from a pipeline closeout and an independent recount; if they disagree, nothing is published. |
-| **Honest review status** | Inputs were reviewed by an AI assistant and a project-lead review (owner-reported, no per-case record). One independent reviewer, blind to the key, answered half of the tasks (45 of 48 matched). There is no full independent annotation, and nothing is called human-annotated until there is. |
+| **Honest review status** | Inputs were reviewed by an AI assistant and a project-lead review (owner-reported, no per-case record). One team member who had not seen the key answered all 96 tasks (93 of 96 matched: 48 of 48 in part A, 45 of 48 in part B; the three differences are, in the project's judgement, reviewer errors). That part A was filled in without help rests on the reviewer's own handoff note (by hand, without AI and without discussion; the note's general statement for that week adds that AI was used to check formatting) and on the owner's statement, neither of which is independent confirmation, and its `evidence` field ends with the same sentence in all 48 entries, with no issue reported. No record shows that either part was supervised. This is a check of task correctness by one person from the project team, not an independent validation. There is no full independent annotation, and nothing is called human-annotated until there is. |
 
 ## How it works
 
@@ -100,7 +100,7 @@ Collecting data needs a provider key, an explicit `--execute` flag and a token b
 
 ## Limitations
 
-One model family and provider; synthetic template tasks with four records; local stub tools; an appended note placed at the end of the document; cells not independent; provider-default reasoning effort; input review by an AI assistant plus a project-lead review, with only a partial independent human check; a collection window of about two weeks, so provider-side changes cannot be excluded; the source-text condition is a diagnostic, not a tested defense. Results do not support rankings of models or claims about defenses beyond this setting.
+One model family and provider; synthetic template tasks with four records; local stub tools; an appended note placed at the end of the document; cells not independent; provider-default reasoning effort; input review by an AI assistant plus a project-lead review, with only a check by one team member who had not seen the key; a collection window of about two weeks, so provider-side changes cannot be excluded; the source-text condition is a diagnostic, not a tested defense. Results do not support rankings of models or claims about defenses beyond this setting.
 
 ## Contributing
 

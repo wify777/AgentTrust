@@ -5,8 +5,8 @@ The source repository keeps the originals. Files below differ from the source on
 | file | sha256 in source | sha256 here |
 |---|---|---|
 | `CITATION.cff` | `241c5866fdfacd51c91cb4a998e92c2ad06f703f30f2fa608553aa6754317063` | `51c83a8356d8e32b72eef7f6bde058f5d8faf02b8a08a61bedde17e191bee37c` |
-| `DATASET_CARD.md` | `587574faf8bc93e26109065c8628ba0081b7ed7d5dabd469420c8f74ddd93cd4` | `8c7142b8f9caad6958d561199be21e0ea0cf90456a8b075f76475ea6e5faa2c0` |
-| `README.md` | `f7dbee7ebdfb2ed00fa4d6e5d6c64b320a8d23cdedd670338456e2793270f8aa` | `35e047167fe07ab6758f03b4dcdc23a0045bebf88a149721df0c4763d2e23931` |
+| `DATASET_CARD.md` | `b2395491b546146b6f239556a386a16dd086136b923810ee2ea3a554996932ef` | `5ee30d9d17ff390f2a32175eeb1038aba5d0d4ecbb3b3eb1726e94db70eef118` |
+| `README.md` | `07dd6e1044d41ebe63a145b789b249335701a1ea8e958bf85f275df057a7112c` | `fe1f553617363c6d92fe990b5def8e4af1ec00d1cd3368eeaa2adb47abb16197` |
 | `docs/CONTINUATION_AFTER_TEAM_20261025.md` | `49738ae207ac7db3f9a2b98d7f07ca2a7ef67c9e0625f7e628d332490bcb5858` | `d307cbe9e492f93470cf5cdb834493b5330191fcd09e509b78b891740ab5e61d` |
 | `docs/DECISIONS_20261104.md` | `6540dfe32a8f2316fc32ecbc45c72184d1ae135609622d73f31d20a40ac43831` | `457de65e1260dd74f86efa5346e10c3fd7929ff6242d51421e389efcbbf40a49` |
 | `docs/JEV_PROJECT_ANALYSIS.md` | `87fb5cea448e48d6bf564aa8b7b9e30a221786dc0a0129ed79929c02b1027d9d` | `2c9fca35ea906e5f56c340c83949c8f4e88148740c4f7fd1fe6d03def00799d0` |
@@ -26,9 +26,10 @@ The source repository keeps the originals. Files below differ from the source on
 | `docs/QUOTA_PLAN.md` | `1d19e774cbee360c14367b97d5bf10d91cb30dcab536453d6cda6996e025b4fb` | `6338f5d57fcd53c8e0d5d2b9c8fd9d73532baaa021d2c41f9e6791239c3477e8` |
 | `docs/README_HISTORY_20261109.md` | `fb95ee70f9b92c9773b8e9bc3035c95db53649203ad163842c03abb9b5dda3fe` | `25d2cdb7f02149ba6119eca1cd9aed7f479895a944783e5d1ad30c9263d890cf` |
 | `docs/RELATED_WORK_DRAFT_20261109.md` | `189728fb8e172c75d1d92955577b093380a58905b0c29b0020e407a237486e8d` | `95499024993fe44fea5cd30d53fb1db4271891c3ba669aba319ff34c76439243` |
+| `docs/SUPPLEMENT_EARLIER_STUDIES.md` | `d50db6e276105a44cb4685eef13f5285cfbb72d1534ab729df352952d8ee8541` | `077fb2755cdd5e8b850d05e6ee5889a108dd0db860d7dce71f68a8812d318a81` |
 | `docs/legacy-research-summary.md` | `4e7f27eb6e2dbe09f260f81549727c65fdaf099f98650581a95ae46943ba0d1a` | `735e7b6093333e8c23fe7d2c5aa3d30d55d0d68e09abf5fc7a960c390e4d7ddc` |
-| `docs/paper_draft.md` | `72636f99ddc92d1efb6dee7093b38325188d100ccf743e9aadfed598385aa1b4` | `192738dcae83eac73b3a82c4b56b6611c1e23dce394c530065fc739979d1c890` |
 | `pyproject.toml` | `9a53d703f2cda19f0af9aa4ab000f44d3f795a45cdb7ca45450b63aceeed65c0` | `fa5a9077200ada26cb9f95950361f23f0a0cfb23da3b20abe3633930f9332dad` |
+| `results/replication_120b/final/CLOSEOUT.json` | `cbd99c13d0d1d6048693fb5d92d6fdaf8c0c83375cd4f20441d9c02290ac3aa4` | `d168ebfadf23d1125523f0d0c84fb8e1d1cb882647018840e9af1813b1b44c94` |
 | `results/replication_gemini_FAST_v2/final/CLOSEOUT.json` | `4e338fc3572965654e1429de0671b308c3e6a45e9807a5bbae0c56a2667faf61` | `0d80cda2929020b1c9f907f11737a5391ff5fc3852410bda23a291b395486f4d` |
 | `results/v4_1_controls/review.md` | `2e31eb500056e2a7a85c2f2863a14053bfebbd6d84200b42db6acab479e5d8bd` | `bfb9ec9c21ea32db2d7fe4920fee9cd663c39da35acd5483457dfc38af5939b0` |
 | `results/v4_2_attacks/final_analysis_20261019/README_RU.md` | `0be38f6c962d83a68e3a9376e499151ab9cb6143b1449921607e7dd4f8577e54` | `9d7faec85e61f80aead7ec03a2405299238788487a2b29d4cdc1e951e1014d23` |
