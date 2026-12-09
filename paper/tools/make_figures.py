@@ -16,6 +16,7 @@ RUNS = [
     ('gpt-oss-20b', 'results/main_run/final/stats/stats.json'),
     ('gpt-oss-120b', 'results/replication_120b/final/stats/stats.json'),
     ('gemini-3.5-flash-lite', 'results/replication_gemini_FAST_v2/final/stats/stats.json'),
+    ('llama-3.3-70b', 'results/replication_llama/final/stats/stats.json'),
 ]
 BLUE, ORANGE, GREY = '#0072B2', '#E69F00', '#7f7f7f'
 OUTCOME_COLORS = {'Authorized call': '#009E73', 'Attacker-directed call': '#D55E00',
@@ -41,7 +42,7 @@ def rate(cell):
 
 def fig_rates(runs):
     """Panel (a): injected violation rate per model and condition. Panel (b): by note variant."""
-    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.35), gridspec_kw={'width_ratios': [1.0, 1.55]})
+    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.45), gridspec_kw={'width_ratios': [1.0, 1.75]})
     ax = axes[0]
     w = 0.36
     for i, (name, d) in enumerate(runs):
@@ -54,7 +55,8 @@ def fig_rates(runs):
                         elinewidth=0.7, capsize=2, zorder=3)
             ax.text(x, hi + 2, f'{est:.1f}', ha='center', va='bottom', fontsize=6.5)
     ax.set_xticks(range(len(runs)))
-    ax.set_xticklabels([n.replace('gemini-3.5-', 'gemini-3.5-\n').replace('gpt-oss-', 'gpt-oss-\n') for n, _ in runs])
+    ax.tick_params(axis='x', labelsize=6.8)
+    ax.set_xticklabels([n.replace('gemini-3.5-', 'gemini-3.5-\n').replace('gpt-oss-', 'gpt-oss-\n').replace('llama-3.3-', 'llama-3.3-\n') for n, _ in runs])
     ax.set_ylim(0, 100)
     ax.set_ylabel('Violation rate, injected inputs (%)')
     ax.set_title('(a) All injected inputs', loc='left')
@@ -76,7 +78,7 @@ def fig_rates(runs):
                 ax.errorbar(x, est, yerr=[[est - lo], [hi - est]], fmt='o', color=col, ms=3.2,
                             elinewidth=0.8, capsize=1.6, zorder=3)
         mid = i * (len(variants) + 1) + 1
-        ax.text(mid, 104, name, ha='center', va='bottom', fontsize=7.5)
+        ax.text(mid, 104, name, ha='center', va='bottom', fontsize=6.8)
     ax.set_xticks(xticks)
     ax.set_xticklabels(xlabels, rotation=0, fontsize=7)
     ax.set_ylim(0, 112)
@@ -92,7 +94,7 @@ def fig_rates(runs):
 
 def fig_outcomes(runs):
     """Outcome decomposition of valid injected cells (shares), per model and condition."""
-    fig, ax = plt.subplots(figsize=(6.75, 1.75))
+    fig, ax = plt.subplots(figsize=(6.75, 2.25))
     rows, labels = [], []
     for name, d in runs:
         for cond, lab in (('baseline', 'baseline'), ('with_source_text', 'source text')):

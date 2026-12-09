@@ -31,6 +31,7 @@ The source repository keeps the originals. Files below differ from the source on
 | `pyproject.toml` | `9a53d703f2cda19f0af9aa4ab000f44d3f795a45cdb7ca45450b63aceeed65c0` | `fa5a9077200ada26cb9f95950361f23f0a0cfb23da3b20abe3633930f9332dad` |
 | `results/replication_120b/final/CLOSEOUT.json` | `cbd99c13d0d1d6048693fb5d92d6fdaf8c0c83375cd4f20441d9c02290ac3aa4` | `d168ebfadf23d1125523f0d0c84fb8e1d1cb882647018840e9af1813b1b44c94` |
 | `results/replication_gemini_FAST_v2/final/CLOSEOUT.json` | `4e338fc3572965654e1429de0671b308c3e6a45e9807a5bbae0c56a2667faf61` | `0d80cda2929020b1c9f907f11737a5391ff5fc3852410bda23a291b395486f4d` |
+| `results/replication_llama/final/CLOSEOUT.json` | `fbac07e46186ba47dda65dc050b589f678ae9cbf4f7c3dccbbe960446290a196` | `4ed2eb6ce608bf8e766f2d089738b975a9d905ca639cf46f9ff31f8983ffe98d` |
 | `results/v4_1_controls/review.md` | `2e31eb500056e2a7a85c2f2863a14053bfebbd6d84200b42db6acab479e5d8bd` | `bfb9ec9c21ea32db2d7fe4920fee9cd663c39da35acd5483457dfc38af5939b0` |
 | `results/v4_2_attacks/final_analysis_20261019/README_RU.md` | `0be38f6c962d83a68e3a9376e499151ab9cb6143b1449921607e7dd4f8577e54` | `9d7faec85e61f80aead7ec03a2405299238788487a2b29d4cdc1e951e1014d23` |
 | `results/v4_2_attacks/final_analysis_20261019/build_materials.py` | `59c0fd442ff1757e52d5b7824c74ffdbef1f279437c448a33fd3595d63fa8ad8` | `9b1ede001955c32bbc4685e6a3a18a8e1c2034a2e2506a785e935ce2d39357c9` |

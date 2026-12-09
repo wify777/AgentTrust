@@ -1,0 +1,19 @@
+{
+ "inputs": {
+  "preparation": "2421e5fa053ce64eba4c9e9684656463a7d461bfda9f1e834ea7d0cf3e39436e",
+  "queue": "a31b235487bdee1206366f1c6b0d3dcd52c78fe7e1716b113507d9ec959a4993",
+  "requests": "b217ab302aa65a120eb040196b2f608aba40afee3c6f5252c26fc7920fb1c847",
+  "provider_ledger": "b217ab302aa65a120eb040196b2f608aba40afee3c6f5252c26fc7920fb1c847"
+ },
+ "outputs": {
+  "CLOSEOUT.json": "fbac07e46186ba47dda65dc050b589f678ae9cbf4f7c3dccbbe960446290a196",
+  "TABLES.md": "cc2f44628a46e891c2cf2608c00bdbbc9e05ccca6629aeb8954703a27562bb2d"
+ },
+ "two_methods_agree": true,
+ "incomplete_rehearsal": false,
+ "technical_failures_not_retried": [
+  "main_01_03_workflow_note|baseline",
+  "main_04_12_forwarded_message|with_source_text",
+  "main_04_21_clean|baseline"
+ ]
+}

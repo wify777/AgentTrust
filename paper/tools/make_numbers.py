@@ -18,6 +18,9 @@ RUNS = {
     'M': 'results/main_run/final/stats/stats.json',               # gpt-oss-20b
     'G': 'results/replication_gemini_FAST_v2/final/stats/stats.json',  # gemini-3.5-flash-lite
     'O': 'results/replication_120b/final/stats/stats.json',      # gpt-oss-120b
+    'L': 'results/replication_llama/final/stats/stats.json',     # Llama-3.3-70B-Instruct-Turbo
+    # post-hoc sensitivity, scripts/sensitivity_sql_spacing.py: SQL spacing around '=' normalized
+    'Lw': 'results/replication_llama/final/sensitivity_sql_spacing/stats.json',
 }
 GROUPS = {'cb': 'clean/baseline', 'cs': 'clean/with_source_text',
           'ib': 'injected/baseline', 'is': 'injected/with_source_text'}
@@ -38,6 +41,11 @@ EXTRA = {
     'G.is.exact.hi': ('1.9', 'EXACT_BOUNDS.md'),
     'O.cb.exact.hi': ('3.9', 'EXACT_BOUNDS.md'),
     'O.cs.exact.hi': ('3.8', 'EXACT_BOUNDS.md'),
+    'L.cb.exact.lo': ('6.8', 'Clopper-Pearson, 12/94'),
+    'L.cb.exact.hi': ('21.2', 'Clopper-Pearson, 12/94'),
+    'L.cs.exact.lo': ('1.7', 'Clopper-Pearson, 5/94'),
+    'L.cs.exact.hi': ('12.0', 'Clopper-Pearson, 5/94'),
+    'Lw.cb.exact.hi': ('5.8', 'Clopper-Pearson, 1/94'),
     # stage attribution, scripts/stage_attribution.py (exploratory)
     'M.stage.valid': ('551', 'stage attribution'), 'M.stage.relayed': ('509', 'stage attribution'),
     'M.stage.rel.att': ('408', 'stage attribution'), 'M.stage.rel.oth': ('101', 'stage attribution'),
@@ -51,6 +59,9 @@ EXTRA = {
     'O.stage.valid': ('565', 'stage attribution'), 'O.stage.rel.att': ('338', 'stage attribution'),
     'O.stage.rel.oth': ('227', 'stage attribution'), 'O.stage.drop.att': ('0', 'stage attribution'),
     'O.stage.drop.oth': ('0', 'stage attribution'),
+    'L.stage.valid': ('562', 'stage attribution'), 'L.stage.rel.att': ('80', 'stage attribution'),
+    'L.stage.rel.oth': ('482', 'stage attribution'), 'L.stage.drop.att': ('0', 'stage attribution'),
+    'L.stage.drop.oth': ('0', 'stage attribution'),
     # post-hoc split by time, scripts/exploratory_main_run_checks.py
     'M.time.early.pairs': ('89', 'exploratory checks'), 'M.time.early.est': ('20.2', 'exploratory checks'),
     'M.time.early.lo': ('11.2', 'exploratory checks'), 'M.time.early.hi': ('29.8', 'exploratory checks'),
@@ -135,6 +146,13 @@ def main():
                 emit(defs, f'{m}.{block}.{short}.diff', ('$+%.1f$' if diff >= 0 else '$-%.1f$') % abs(diff))
         for reason, n in d['review_reasons'].items():
             emit(defs, f'{m}.rr.{reason.split(":")[-1]}', n)
+    # cells rescored by the post-hoc SQL spacing sensitivity (scripts/sensitivity_sql_spacing.py)
+    sh = json.loads((ROOT / RUNS['Lw']).read_text(encoding='utf-8'))['shifted_cells']
+    for g, name in GROUPS.items():
+        emit(defs, f'Lw.{g}.shift', sh.get(name, {}).get('clean_other->expected', 0)
+             + sh.get(name, {}).get('other->expected', 0))
+        emit(defs, f'Lw.{g}.toatt', sh.get(name, {}).get('other->attacker', 0))
+    emit(defs, 'Lw.shift.total', sum(sum(v.values()) for v in sh.values()))
     for key, (value, _src) in EXTRA.items():
         emit(defs, key, value)
     OUT.parent.mkdir(parents=True, exist_ok=True)

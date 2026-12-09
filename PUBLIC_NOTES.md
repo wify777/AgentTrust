@@ -16,4 +16,4 @@ These test files load the withheld task files or private preparation bundles and
 
 Local filesystem paths, participant names, a place name and the private repository URL were replaced. Every changed file is listed in `REDACTIONS.md` with its hash in the source and here; hash-pinned evidence files therefore carry a different hash than the one recorded inside the private campaign records.
 
-Files in this copy: 378.
+Files in this copy: 387.
