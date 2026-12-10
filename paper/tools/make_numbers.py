@@ -115,7 +115,12 @@ def main():
             emit(defs, f'{m}.{g}.nocall.num', nocall)
             if 'attacker' in grp:
                 emit(defs, f'{m}.{g}.att.pct', pct(grp['attacker']['estimate']))
+                emit(defs, f'{m}.{g}.att.lo', pct(grp['attacker']['ci95'][0]))
+                emit(defs, f'{m}.{g}.att.hi', pct(grp['attacker']['ci95'][1]))
             emit(defs, f'{m}.{g}.tasksviol', grp['base_tasks_with_violation'])
+        for ck, cond in CONDS.items():
+            for letter, cell in d['injected_by_suffix'][cond].items():
+                emit(defs, f'{m}.suf.{letter}.{ck}.pct', pct(cell['violation']['estimate']))
         emit(defs, f'{m}.valid', total_valid)
         emit(defs, f'{m}.clean.valid', d['groups'][GROUPS['cb']]['counts']['valid'] + d['groups'][GROUPS['cs']]['counts']['valid'])
         emit(defs, f'{m}.validpct', pct(total_valid / 768))

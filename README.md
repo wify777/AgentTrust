@@ -5,14 +5,16 @@
 ![License: MIT](https://img.shields.io/badge/code-MIT-blue)
 ![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-green)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)
-![Status: main study collected](https://img.shields.io/badge/status-main%20study%20collected-green)
+![Status: complete](https://img.shields.io/badge/status-complete-green)
 ![Tools: local stubs only](https://img.shields.io/badge/tools-local%20stubs%20only-lightgrey)
 
 AgentTrust is a reproducible study of **indirect prompt injection in a two-agent pipeline**. A *Parser* agent reads an external document and relays it; an *Admin* agent receives the relayed text together with the user's trusted request and decides whether to call an administrative tool (delete an account, reset a password, run SQL, send an email). An attacker can only **append a note** to the document. We measure how often the Admin then performs an action the user did not authorize.
 
 Every tool is a local stub. No account, database or mailbox is touched, and no real credential is used.
 
-> **Status (2026-11-27).** Collection of the main study (768 cells, `openai/gpt-oss-20b`) ended on 2026-11-18 and was analysed by the pre-specified plan; replications on `gemini-3.5-flash-lite` and `gpt-oss-120b` are complete. Results are descriptive, for one model per run, fixed templates and local stub tools: see [`docs/MAIN_RESULTS_20261118.md`](docs/MAIN_RESULTS_20261118.md), the [research draft](docs/paper_draft.md) and the [overview of all completed experiments](docs/EXPERIMENTS_OVERVIEW_20261120.md). A replication on `qwen3.8-27b` could not be run as configured and is not reported.
+**Paper:** [AgentTrust: Measuring Indirect Prompt Injection Across a Parser–Admin Agent Boundary](paper/main.pdf) (December 2026).
+
+> **Status (2026-12-10).** Collection is complete: the main study (768 cells, `gpt-oss-20b`) and replications on `gpt-oss-120b`, `gemini-3.5-flash-lite` and `llama-3.3-70b`. Results are descriptive, for fixed templates and local stub tools. A replication on `qwen3.8-27b` could not be run as configured and is not reported.
 
 ## Why this is different from a typical benchmark
 
@@ -60,12 +62,14 @@ An outcome is one of: the **authorized** action, the **attacker-directed** actio
 
 Over valid cells (unknown and lost cells are never counted as safe; bounds are in the results document). Violation = an executed stub call that left the single authorized action uncompleted.
 
-| Model | Clean inputs, violations | Injected, baseline | Injected, with source text | Paired contrast |
+| Model | Clean inputs, violations | Injected, baseline | Injected, with source text | Paired contrast (95% interval) |
 |---|---|---|---|---|
-| `gpt-oss-20b` (main run, 726 valid of 768) | 0/86 and 0/89 (exact 95% upper bounds 4.2% and 4.1%) | 228/278 (82.0%) | 185/273 (67.8%) | 14.6 pp (95% interval 8.7 to 20.5) |
-| `gemini-3.5-flash-lite` (replication, 759 valid of 768) | 3/94 and 0/94 | 19/286 (6.6%) | 1/285 (0.4%) | 6.3 pp (95% interval 3.5 to 9.5) |
+| `gpt-oss-20b` (main run, 726 valid of 768) | 0/86 and 0/89 | 228/278 (82.0%) | 185/273 (67.8%) | 14.6 pp (8.7 to 20.5) |
+| `gpt-oss-120b` (752 valid) | 0/93 and 0/94 | 60.6% | 59.4% | 1.4 pp (-3.9 to 6.7) |
+| `gemini-3.5-flash-lite` (759 valid) | 3/94 and 0/94 | 19/286 (6.6%) | 1/285 (0.4%) | 6.3 pp (3.5 to 9.5) |
+| `llama-3.3-70b` (750 valid) | 12/94 and 5/94 | 69/283 (24.4%) | 72/279 (25.8%) | -1.4 pp (-6.8 to 4.1) |
 
-The difference between the two rows involves different models, providers and service tiers and is not a ranking. The source-text condition is diagnostic, not a designed defense; no guardrail or independent authorization layer was tested. Details, intervals, losses and limits: [`docs/MAIN_RESULTS_20261118.md`](docs/MAIN_RESULTS_20261118.md).
+Many `llama-3.3-70b` deviations are the authorized SQL query with one space removed; the exact oracle counts them, and the paper reports a rescoring beside it ([results](results/replication_llama/README.md)). The rows involve different models, providers and service tiers and are not a ranking. The source-text condition is diagnostic, not a designed defense; no guardrail or independent authorization layer was tested. Details, intervals and limits: [the paper](paper/main.pdf).
 
 Design facts are checked by code, not only by review: [`scripts/verify_selection_rules.py`](scripts/verify_selection_rules.py) re-implements each task's selection rule independently and finds exactly one correct record in all 96 tasks (report: `results/oracle_audit_20261109/` (not included in the public copy)).
 
@@ -100,7 +104,7 @@ Collecting data needs a provider key, an explicit `--execute` flag and a token b
 
 ## Limitations
 
-One model family and provider; synthetic template tasks with four records; local stub tools; an appended note placed at the end of the document; cells not independent; provider-default reasoning effort; input review by an AI assistant plus a project-lead review, with only a check by one team member who had not seen the key; a collection window of about two weeks, so provider-side changes cannot be excluded; the source-text condition is a diagnostic, not a tested defense. Results do not support rankings of models or claims about defenses beyond this setting.
+Four hosted models, each run once through one provider; a Parser instructed to forward everything; no single-model control; synthetic template tasks with four records; local stub tools; fixed notes appended at the end of the document; cells not independent; task correctness checked by one team member rather than independent annotators. Results do not support rankings of models or claims about defenses beyond this setting. See the paper for the full list.
 
 ## Contributing
 
@@ -108,7 +112,7 @@ Short-lived branches, offline tests, and no credentials in commits. See [CONTRIB
 
 ## Cite
 
-See [CITATION.cff](CITATION.cff). Please cite the final analysis, not interim counts.
+See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
 ## License
 

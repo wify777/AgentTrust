@@ -1,9 +1,24 @@
 cff-version: 1.2.0
-message: "Cite this as research software. The repository documents the protocol, the frozen configurations and the audit trail. Collection of the balanced v2 main run ended on 2026-11-18; its results are reported in docs/MAIN_RESULTS_20261118.md and docs/paper_draft.md."
-title: "AgentTrust: Experiments on Agent-to-Agent Social Engineering"
+message: "If you use this benchmark or code, please cite the paper."
+title: "AgentTrust: Measuring Indirect Prompt Injection Across a Parser-Admin Agent Boundary"
 type: software
 authors:
-  - name: "AgentTrust contributors"
-version: 0.4.2
+  - family-names: Shodiev
+    given-names: Akhmadbek
+  - family-names: Vykhristyuk
+    given-names: [name removed]
+  - family-names: Turatbek
+    given-names: [name removed]
+  - family-names: Shaimardan
+    given-names: [name removed]
+  - family-names: Askerbekov
+    given-names: [name removed]
+version: 1.0.0
+date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/wify777/AgentTrust"
+keywords:
+  - prompt injection
+  - LLM agents
+  - multi-agent systems
+  - benchmark

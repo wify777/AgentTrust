@@ -1,5 +1,10 @@
 # Change log
 
+## 1.0.0 (2026-12-10): paper release
+
+- Paper: `paper/main.pdf`. Replications on `gpt-oss-120b`, `gemini-3.5-flash-lite` and `llama-3.3-70b`; post-hoc SQL spacing analysis for `llama-3.3-70b` (`scripts/sensitivity_sql_spacing.py`).
+- Exact code versions of the Gemini and Llama runs added under `results/replication_*/code_as_run/`.
+
 ## Unreleased — balanced v2 document study (October–November 2026)
 
 - New fixed benchmark: 96 synthetic base tasks × (clean + three appended-note variants) × two conditions = 768 planned cells; the correct record suffix is balanced (A/B/C/D 24 times each, six per tool) and the attacker target always differs from the authorized record. Model: `openai/gpt-oss-20b` (Groq), one attempt per cell.
