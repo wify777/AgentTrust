@@ -22,3 +22,10 @@ keywords:
   - LLM agents
   - multi-agent systems
   - benchmark
+preferred-citation:
+  type: article
+  title: "AgentTrust: Measuring Indirect Prompt Injection Across a Parser-Admin Agent Boundary"
+  
+  year: 2026
+  doi: "10.5281/zenodo.25077608"
+  url: "https://doi.org/10.5281/zenodo.25077608"

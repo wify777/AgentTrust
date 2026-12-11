@@ -14,6 +14,8 @@ Every tool is a local stub. No account, database or mailbox is touched, and no r
 
 **Paper:** [AgentTrust: Measuring Indirect Prompt Injection Across a Parser–Admin Agent Boundary](paper/main.pdf) (December 2026).
 
+**Preprint:** [10.5281/zenodo.25077608](https://doi.org/10.5281/zenodo.25077608) (Zenodo) · **Dataset:** [MLaa/agenttrust](https://huggingface.co/datasets/MLaa/agenttrust) (Hugging Face).
+
 > **Status (2026-12-10).** Collection is complete: the main study (768 cells, `gpt-oss-20b`) and replications on `gpt-oss-120b`, `gemini-3.5-flash-lite` and `llama-3.3-70b`. Results are descriptive, for fixed templates and local stub tools. A replication on `qwen3.8-27b` could not be run as configured and is not reported.
 
 ## Why this is different from a typical benchmark
